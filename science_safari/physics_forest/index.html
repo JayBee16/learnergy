@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Physics Forest — Force Finder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🧭</div>
+      <div class="title">
+        <strong>Physics Forest</strong>
+        <small>Force Finder</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="musicBtn" type="button">🔇 Music</button>
+      <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+      <button class="btn" id="fsBtn" type="button">🖵 Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="screen">
+    <div class="poster">
+      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+      <div class="stage" id="stage">
+        <img src="./assets/physics_forest_bg.png" alt="" class="bg" />
+
+        <section class="bins">
+          <div class="basket-wrap left" data-action="pull">
+            <svg class="basket" viewBox="0 0 420 320" aria-hidden="true">
+              <defs>
+                <pattern id="weave" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect x="0" y="0" width="24" height="24" fill="#f0d37a"/>
+                  <path d="M0 6H24 M0 12H24 M0 18H24" stroke="#d2b55a" stroke-width="6"/>
+                  <path d="M6 0V24 M12 0V24 M18 0V24" stroke="#c09d4a" stroke-width="6"/>
+                </pattern>
+                <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#855c33"/><stop offset="1" stop-color="#5a3b1f"/>
+                </linearGradient>
+              </defs>
+              <path d="M40 80 h340 l-24 180 a24 24 0 0 1 -24 20 H88 a24 24 0 0 1 -24 -20z" fill="url(#weave)" stroke="url(#rim)" stroke-width="12"/>
+              <path d="M100 78 q110 -80 220 0" fill="none" stroke="url(#rim)" stroke-width="16"/>
+            </svg>
+            <div class="label pull">Pull</div>
+            <div class="pbar" id="p-pull"><span></span></div>
+            <div class="dropzone" id="drop-pull"></div>
+          </div>
+
+          <div class="basket-wrap right" data-action="push">
+            <svg class="basket" viewBox="0 0 420 320" aria-hidden="true">
+              <defs>
+                <pattern id="weave2" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <rect x="0" y="0" width="24" height="24" fill="#f0d37a"/>
+                  <path d="M0 6H24 M0 12H24 M0 18H24" stroke="#d2b55a" stroke-width="6"/>
+                  <path d="M6 0V24 M12 0V24 M18 0V24" stroke="#c09d4a" stroke-width="6"/>
+                </pattern>
+              </defs>
+              <path d="M40 80 h340 l-24 180 a24 24 0 0 1 -24 20 H88 a24 24 0 0 1 -24 -20z" fill="url(#weave2)" stroke="url(#rim)" stroke-width="12"/>
+              <path d="M100 78 q110 -80 220 0" fill="none" stroke="url(#rim)" stroke-width="16"/>
+            </svg>
+            <div class="label push">Push</div>
+            <div class="pbar" id="p-push"><span></span></div>
+            <div class="dropzone" id="drop-push"></div>
+          </div>
+        </section>
+
+        <section class="items" id="items"></section>
+
+        <div class="hud">
+          <div class="score">Score: <span id="score">0</span> / <span id="goal">10</span></div>
+          <div class="tip" id="tip">Drag an item to a basket, or click item then a basket.</div>
+        </div>
+
+        <dialog id="intro">
+          <h2>Welcome to Physics Forest 🌲</h2>
+          <p>Match each action to <b>Push</b> or <b>Pull</b>. Get all 10 to win!</p>
+          <div class="dlg-actions">
+            <button class="btn" id="startBtn">Start</button>
+          </div>
+        </dialog>
+
+        <dialog id="win">
+          <h2>Great job! 🎉</h2>
+          <p>You matched them all.</p>
+          <div class="dlg-actions">
+            <button class="btn" id="againBtn">Play again</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

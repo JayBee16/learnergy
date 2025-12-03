@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Konsensya Quest</title>
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"/>
+
+<!-- responsive + layout overrides -->
+<style>
+  :root{
+    --nav-gap: 10px;
+  }
+
+  body{
+    margin:0;
+    font-family:"Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:#020617;
+    color:#e5e7eb;
+  }
+
+  #app{
+    max-width:1200px;
+    margin:0 auto;
+    padding:10px 12px 16px;
+  }
+
+  /* basic layout (desktop) */
+  .app-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:var(--nav-gap);
+    margin-bottom:10px;
+  }
+
+  .app-header h1{
+    margin:0;
+    font-size:24px;
+    line-height:1.2;
+  }
+
+  .header-actions{
+    display:flex;
+    gap:var(--nav-gap);
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    font-family:inherit;
+  }
+
+  .game-shell{
+    display:flex;
+    align-items:flex-start;
+    gap:18px;
+  }
+
+  .left-panel{
+    flex:0 0 260px;
+    max-width:320px;
+  }
+
+  .right-panel{
+    flex:1 1 auto;
+    min-width:0;
+  }
+
+  .visual-stage .stage{
+    width:100%;
+  }
+
+  /* INLINE OVERRIDES FOR STAGE + PROMPT (DESKTOP) */
+  #stage{
+    position: relative !important;
+    width:100%;
+  }
+
+  /* if #choicesCard exists (JS-created), pin it to the left on desktop */
+  #stage #choicesCard{
+    position: absolute !important;
+    top: 88px !important;
+    left: 18px !important;
+    right: auto !important;
+    bottom: auto !important;
+    transform: none !important;
+    width: min(560px, 48%) !important;
+    z-index: 15 !important;
+    background: rgba(2,6,23,.92) !important;
+    border: 1px solid #1f2937 !important;
+    border-radius: 18px !important;
+    padding: 12px 14px 16px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,.45) !important;
+  }
+
+  .prompt-bar{
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:16;
+    text-align:center;
+    padding:4px 10px;
+    border-radius:999px;
+    background:rgba(15,23,42,.92);
+  }
+  .prompt-bar #sceneMsg{
+    font-size: clamp(22px, 2.6vw, 34px);
+  }
+
+  .scenario-card{
+    margin-top:10px;
+  }
+
+  /* ---------- MOBILE / TABLET ---------- */
+  @media (max-width: 900px){
+    #app{
+      padding:8px 8px 14px;
+    }
+
+    .app-header{
+      flex-direction:column;
+      align-items:flex-start;
+      gap:8px;
+    }
+
+    .app-header h1{
+      font-size: clamp(18px, 5vw, 22px);
+    }
+
+    .header-actions{
+      width:100%;
+      justify-content:flex-start;
+      gap:6px;
+    }
+
+    /* Stack panels vertically */
+    .game-shell{
+      flex-direction:column;
+      align-items:stretch;
+      gap:12px;
+    }
+
+    .left-panel,
+    .right-panel,
+    .visual-stage{
+      flex:1 1 auto;
+      width:100% !important;
+      max-width:none !important;
+    }
+
+    /* Stage full-width, fixed aspect ratio */
+    .visual-stage .stage,
+    #stage{
+      width:100% !important;
+      max-width:none !important;
+      margin:0 auto !important;
+      aspect-ratio:16 / 9;
+      /* remove any transforms coming from style.css */
+      transform:none !important;
+    }
+
+    /* make sure any canvas/scene inside stage fills width */
+    #stage canvas,
+    #stage img,
+    #stage object,
+    #stage svg{
+      max-width:100% !important;
+      height:auto !important;
+    }
+
+    /* show stage first on mobile */
+    .visual-stage{
+      order:-1;
+    }
+
+    .prompt-bar{
+      top:6px;
+      padding:3px 8px;
+    }
+
+    .prompt-bar #sceneMsg{
+      font-size: clamp(15px, 4vw, 20px);
+    }
+
+    /* when js injects #choicesCard inside stage, make it full-width box below scene */
+    #stage #choicesCard{
+      position: static !important;
+      width: 100% !important;
+      margin-top:8px;
+      box-shadow:0 12px 30px rgba(0,0,0,.45) !important;
+    }
+
+    .scenario-card{
+      margin-top:8px;
+    }
+  }
+
+  /* very small phones */
+  @media (max-width: 520px){
+    .header-actions{
+      flex-direction:column;
+      align-items:stretch;
+    }
+    .header-actions .btn{
+      width:100%;
+      justify-content:center;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div id="app">
+  <header class="app-header thin">
+    <h1>🧩 Konsensya Quest (Junior High School) <span class="accent"></span></h1>
+    <nav class="header-actions">
+      <button id="btnHowTo" class="btn ghost">How to Play</button>
+      <!-- Music toggle -->
+      <button id="btnMusic" class="btn ghost" aria-pressed="true" title="Toggle background music">🔊 Music</button>
+      <button id="btnReset" class="btn ghost">Reset</button>
+    </nav>
+  </header>
+
+  <main class="game-shell cols-visual">
+    <section class="left-panel">
+      <div class="card setup">
+        <h2>🎛️ Difficulty</h2>
+        <div class="grade-select">
+          <label><input type="radio" name="grade" value="7" checked/> Araw-araw na Kabutihan</label>
+          <label><input type="radio" name="grade" value="8"/> Pamilya at Empatiya</label>
+          <label><input type="radio" name="grade" value="9"/> Integridad at Pananagutan</label>
+          <label><input type="radio" name="grade" value="10"/> Komunidad at Pamumuno</label>
+        </div>
+        <button id="btnStart" class="btn primary">Start Level</button>
+        <div class="goal-note">🎯 Goal: Make <b>5</b> morally sound decisions to complete a level.</div>
+      </div>
+
+      <div class="card progress-card hidden" id="progressCard">
+        <h2>📈 Progress</h2>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-stats">
+          <span>Good decisions: <b id="goodCount">0</b>/5</span>
+          <span>Scenario <b id="scenarioIndex">0</b> of <b id="scenarioTotal">0</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="right-panel visual-stage">
+      <div class="stage" id="stage">
+        <div class="prompt-bar" id="promptBar">
+          <span class="icon">🗨️</span><span id="sceneMsg">Press “Start Level” to begin.</span>
+        </div>
+        <canvas id="confetti"></canvas>
+
+        <div class="char-wrap" id="charWrap">
+          <object id="charSVG" type="image/svg+xml" data="assets/character.svg" aria-label="You"></object>
+        </div>
+
+        <div class="npc-wrap" id="npcWrap1">
+          <object id="npcSVG1" type="image/svg+xml" data="assets/npc-classmate_coin.svg" aria-label="NPC A"></object>
+          <div class="bubble" id="bubble1"><span id="npcLine1">—</span></div>
+        </div>
+
+        <div class="npc-wrap npc2" id="npcWrap2">
+          <object id="npcSVG2" type="image/svg+xml" data="assets/npc-bystander.svg" aria-label="NPC B"></object>
+          <div class="bubble" id="bubble2"><span id="npcLine2">—</span></div>
+        </div>
+
+        <div class="npc-wrap npc3" id="npcWrap3">
+          <object id="npcSVG3" type="image/svg+xml" data="assets/npc-bystander.svg" aria-label="NPC C"></object>
+          <div class="bubble" id="bubble3"><span id="npcLine3">—</span></div>
+        </div>
+      </div>
+
+      <div class="message-bar" id="messageBar">
+        <div class="msg reflect hidden"><span class="icon">🪞</span><span id="reflectMsg">—</span></div>
+      </div>
+
+      <div class="card scenario-card">
+        <div class="scenario-header">
+          <span id="gradeBadge" class="badge"></span>
+          <span id="topicBadge" class="badge secondary">—</span>
+        </div>
+        <div id="choices" class="choices"></div>
+        <div class="controls"><button id="btnNext" class="btn" disabled>Next Scenario ➜</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer"><small>©2025 Konsensya Quest (Elementary)</small></footer>
+</div>
+
+<!-- 🔊 SOUND EFFECTS -->
+<audio id="sndCorrect" src="assets/snd-correct.wav" preload="auto"></audio>
+<audio id="sndIncorrect" src="assets/snd-incorrect.wav" preload="auto"></audio>
+<audio id="sndWin" src="assets/snd-win.wav" preload="auto"></audio>
+
+<!-- 🎵 BACKGROUND MUSIC (loops) -->
+<audio id="bgmusic" src="bgmusic.mp3" preload="auto" playsinline loop></audio>
+
+<!-- ✅ HOW TO MODAL (restored) -->
+<div id="howToModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+  <div class="modal-content">
+    <h2 id="howToTitle">How to Play</h2>
+    <ol>
+      <li>Piliin ang Grade, i-Start.</li>
+      <li>Prompt nasa taas ng stage; reflection sa ibaba.</li>
+      <li>Detailed NPCs (props + emotion), may sariling speech bubble.</li>
+      <li>Tamang sagot: Player <b>triple jump + arms-up</b>; mali: NPCs <b>shake</b>.</li>
+    </ol>
+    <div class="modal-actions">
+      <button id="btnCloseHowTo" class="btn primary">Got it</button>
+    </div>
+  </div>
+</div>
+
+<!-- 🎉 LEVEL COMPLETE MODAL (no grade shown) -->
+<div id="levelCompleteModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="levelCompleteTitle">
+  <div class="modal-content">
+    <h2 id="levelCompleteTitle">🎉 Level Complete!</h2>
+    <p>Great job! Nakagawa ka ng <b>5</b> na makataong desisyon. 🌟</p>
+
+    <!-- keep this hidden so app.js (win()) won't break when it sets #winGrade -->
+    <span id="winGrade" style="display:none"></span>
+
+    <div class="modal-actions">
+      <button id="btnPlayAgain" class="btn">Play Again</button>
+      <button id="btnChangeGrade" class="btn ghost">Change Grade</button>
+    </div>
+  </div>
+</div>
+
+<!-- Inline JS: background music only (SFX + modals handled by app.js) -->
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const bgm = $('#bgmusic');
+  const btn = $('#btnMusic');
+  let started = false;
+
+  function updateBtn(){
+    if (!btn || !bgm) return;
+    const on = !bgm.muted && !bgm.paused;
+    btn.textContent = on ? '🔊 Music' : '🔇 Music';
+    btn.setAttribute('aria-pressed', on.toString());
+  }
+
+  async function startBGM(forceAudible = true){
+    if (!bgm || started) return true;
+    bgm.volume = 0.45;
+    bgm.loop = true;
+    if (forceAudible) bgm.muted = false;
+
+    try{
+      await bgm.play();         // try autoplay
+      started = true;
+      updateBtn();
+      return true;
+    }catch(e){
+      // blocked; start on first gesture
+      const evts = ['pointerdown','touchstart','keydown','wheel','mousemove'];
+      const once = async () => {
+        try { await bgm.play(); started = true; } catch {}
+        cleanup(); updateBtn();
+      };
+      const cleanup = () => evts.forEach(ev => window.removeEventListener(ev, once, {capture:true}));
+      evts.forEach(ev => window.addEventListener(ev, once, {capture:true, once:true}));
+      return false;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', async ()=>{
+    await startBGM(true);   // attempt audible on load
+    updateBtn();
+  });
+
+  // First click = start music (audible) if not started; next clicks toggle mute
+  btn.addEventListener('click', async ()=>{
+    if (!started){
+      await startBGM(true);
+      return; // don't toggle on first click
+    }
+    bgm.muted = !bgm.muted;
+    if (!bgm.muted && bgm.paused){
+      try{ await bgm.play(); }catch{}
+    }
+    updateBtn();
+  });
+
+  // Reset also stops BGM (optional)
+  const resetBtn = $('#btnReset');
+  if (resetBtn){
+    resetBtn.addEventListener('click', ()=>{
+      if (bgm){ bgm.pause(); bgm.currentTime = 0; started = false; }
+      updateBtn();
+    });
+  }
+})();
+</script>
+
+<!-- Your game logic -->
+<script src="app.js"></script>
+</body>
+</html>

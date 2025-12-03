@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Science Scope: Which Branch?</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🧭</div>
+      <div class="title">
+        <strong>Science Scope</strong>
+        <small>Which Branch?</small>
+      </div>
+    </div>
+    <div class="actions">
+      <label for="grade" style="font-weight:700">Grade</label>
+      <select id="grade" class="btn">
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+      </select>
+      <button class="btn" id="musicBtn" type="button">🔇 Music</button>
+      <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+      <button class="btn" id="fsBtn" type="button">🖵 Fullscreen</button>
+      </div>
+  </header>
+
+  <main class="screen">
+    <div class="poster">
+      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+      <div class="stage">
+        <img src="science_scope_bg.png" alt="" class="bg" />
+        <section class="bins" id="bins"></section>
+        <section class="items" id="items"></section>
+        <div class="hud">
+          <div class="score">Score: <span id="score">0</span> / <span id="goal">0</span></div><div class="lives" id="lives" title="Lives"><span class="heart" data-i="1">❤️</span><span class="heart" data-i="2">❤️</span></div>
+          <div class="tip" id="tip">Drag topics to the correct branch: 🧬 Biology • ⚗️ Chemistry • ⚙️ Physics • 🌋 Earth Science</div>
+          <div class="tip" id="timer"></div>
+        </div>
+
+        <dialog id="intro">
+          <h2>Welcome to Science Scope</h2>
+          <p>Select your grade level. Drag each <b>topic card</b> to <b>Biology</b>, <b>Chemistry</b>, <b>Physics</b>, or <b>Earth Science</b>. Reach <b>5/6</b> correct to win!</p>
+          <ul style="text-align:left;max-width:620px;margin:8px auto 0;opacity:.95">
+            <li><b>🧬 Biology</b> — life, cells, genetics, ecosystems</li>
+            <li><b>⚗️ Chemistry</b> — substances, changes, reactions</li>
+            <li><b>⚙️ Physics</b> — forces, motion, energy, waves</li>
+            <li><b>🌋 Earth Science</b> — Earth systems, rocks, weather, space</li>
+          </ul>
+          <div class="dlg-actions">
+            <button class="btn" id="startBtn">Start</button>
+          </div>
+        </dialog>
+
+        <dialog id="win">
+          <h2>🧠 Cognitive fireworks!</h2>
+          <p>Neurons firing perfectly.</p>
+          <div class="dlg-actions">
+            <button class="btn" id="againBtn">New game</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </main>
+
+  <audio id="bgmusic" src="bgmusic.mp3" loop></audio>
+  <audio id="applause" src="applause.mp3"></audio>
+
+  <script type="application/json" id="topicData">{"7": {"goal": 6, "timer": 0, "categories": ["biology", "chemistry", "physics", "earth"], "words": [["Photosynthesis", "biology"], ["Cells & Organelles", "biology"], ["Food Chain", "biology"], ["Plant Parts", "biology"], ["Respiration (intro)", "biology"], ["Human Digestive System", "biology"], ["Ecosystems", "biology"], ["Adaptations", "biology"], ["States of Matter", "chemistry"], ["Mixtures vs Pure", "chemistry"], ["Acids & Bases", "chemistry"], ["Solubility (intro)", "chemistry"], ["Physical Properties", "chemistry"], ["Elements vs Compounds", "chemistry"], ["Separation Techniques", "chemistry"], ["Density", "chemistry"], ["Gravity", "physics"], ["Motion & Speed", "physics"], ["Forces & Friction", "physics"], ["Simple Machines", "physics"], ["Potential vs Kinetic", "physics"], ["Inertia (intro)", "physics"], ["Balanced vs Unbalanced Forces", "physics"], ["Mass vs Weight", "physics"], ["Volcanoes", "earth"], ["Earthquakes", "earth"], ["Weather vs Climate", "earth"], ["Water Cycle", "earth"], ["Types of Rocks", "earth"], ["Soil Layers", "earth"], ["Solar System Basics", "earth"], ["Seasons", "earth"]]}, "8": {"goal": 6, "timer": 90, "categories": ["biology", "chemistry", "physics", "earth"], "words": [["Respiration", "biology"], ["Levels of Organization", "biology"], ["Human Circulatory System", "biology"], ["Photosynthesis vs Respiration", "biology"], ["Homeostasis (intro)", "biology"], ["Symbiosis", "biology"], ["Food Webs", "biology"], ["Cell Transport", "biology"], ["Chem vs Phys Change", "chemistry"], ["Periodic Table Basics", "chemistry"], ["Metals vs Nonmetals", "chemistry"], ["Atomic Structure (intro)", "chemistry"], ["Acid-Base Indicators", "chemistry"], ["Conservation of Mass (intro)", "chemistry"], ["Solutions & Concentration (intro)", "chemistry"], ["pH Scale", "chemistry"], ["Energy Types", "physics"], ["Newton's 1st Law", "physics"], ["Work (intro)", "physics"], ["Simple Harmonic Motion (intro)", "physics"], ["Pressure (fluids)", "physics"], ["Heat vs Temperature", "physics"], ["Thermal Conductors/Insulators", "physics"], ["Speed vs Velocity", "physics"], ["Rock Cycle", "earth"], ["Plate Tectonics", "earth"], ["Weather Fronts", "earth"], ["Types of Clouds", "earth"], ["Erosion & Deposition", "earth"], ["Earth's Resources", "earth"], ["Ocean Currents (intro)", "earth"], ["Climate Zones", "earth"]]}, "9": {"goal": 6, "timer": 60, "categories": ["biology", "chemistry", "physics", "earth"], "words": [["Mitosis vs Meiosis", "biology"], ["Mendelian Genetics", "biology"], ["DNA & Genes", "biology"], ["RNA & Protein Synthesis (intro)", "biology"], ["Genetic Mutations (intro)", "biology"], ["Enzymes (intro)", "biology"], ["Photosynthetic Reactions (detail)", "biology"], ["Ecological Succession", "biology"], ["Chemical Bonding", "chemistry"], ["Periodic Table Groups", "chemistry"], ["Moles (conceptual)", "chemistry"], ["Law of Conservation of Mass", "chemistry"], ["Balancing Equations (intro)", "chemistry"], ["Solutions & Concentration", "chemistry"], ["Endothermic vs Exothermic", "chemistry"], ["Gas Particle Model", "chemistry"], ["Simple Circuits", "physics"], ["Ohm's Law (intro)", "physics"], ["Waves & Sound", "physics"], ["Refraction & Reflection", "physics"], ["Momentum", "physics"], ["Impulse (intro)", "physics"], ["Work & Power", "physics"], ["Gravitational Potential Energy", "physics"], ["Stars Life Cycle", "earth"], ["Earth's Layers", "earth"], ["Rock Deformation", "earth"], ["Weathering (chemical/physical)", "earth"], ["Seafloor Spreading", "earth"], ["Fossil Dating (relative)", "earth"], ["Atmospheric Layers", "earth"], ["Ocean Tides", "earth"]]}, "10": {"goal": 6, "timer": 45, "categories": ["biology", "chemistry", "physics", "earth"], "words": [["Evolution & Natural Selection", "biology"], ["Biotechnology (GMO)", "biology"], ["Homeostasis", "biology"], ["Immune System (intro)", "biology"], ["Population Dynamics", "biology"], ["Photosynthesis/Calvin Cycle (overview)", "biology"], ["Cellular Respiration ATP", "biology"], ["Genetic Engineering Ethics", "biology"], ["Stoichiometry (basic)", "chemistry"], ["Gas Laws", "chemistry"], ["Reaction Rates", "chemistry"], ["Equilibrium (intro)", "chemistry"], ["Acids/Bases (strong vs weak)", "chemistry"], ["Thermochemistry (intro)", "chemistry"], ["Intermolecular Forces", "chemistry"], ["Electrochemistry (intro)", "chemistry"], ["EM Spectrum", "physics"], ["Work & Power", "physics"], ["Momentum & Impulse", "physics"], ["Projectile Motion (intro)", "physics"], ["Energy Conservation", "physics"], ["Waves (interference)", "physics"], ["Electric Power", "physics"], ["Magnetism (intro)", "physics"], ["Seismic Waves", "earth"], ["Redshift & Expansion", "earth"], ["Greenhouse Effect", "earth"], ["El Niño/La Niña", "earth"], ["Weather Models", "earth"], ["Absolute vs Apparent Magnitude", "earth"], ["Tectonic Hazards", "earth"], ["Earth's Energy Budget", "earth"]]}}</script>
+  <script src="script.js"></script>
+</body>
+</html>

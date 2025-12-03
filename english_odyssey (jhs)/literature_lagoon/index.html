@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Literature Lagoon</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="bar">
+    <a class="btn back" href="../index.html">⟵ Back</a>
+    <h1>Literature Lagoon <small>Identify Genres & Literary Devices</small></h1>
+    <div class="controls">
+      <label>Difficulty
+        <select id="difficulty">
+          <option value="g7">Grade 7</option>
+          <option value="g8">Grade 8</option>
+          <option value="g9">Grade 9</option>
+          <option value="g10">Grade 10</option>
+        </select>
+      </label>
+      <button id="btnStart" class="btn primary">Start</button>
+    </div>
+  </header>
+
+  <main class="game-wrap">
+    <section class="hud">
+      <div>Found: <strong id="found">0</strong>/5</div>
+      <div>Time: <strong id="timer">--</strong></div>
+      <div id="status"></div>
+    </section>
+
+    <section class="stage">
+      <svg id="game" viewBox="0 0 1200 600" role="img" aria-label="Floating selection bubbles">
+        <defs>
+          <filter id="bubbleGlow" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <radialGradient id="bubbleGrad" cx="40%" cy="35%" r="60%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#b8e8ff" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#66bfff" stop-opacity="0.35"/>
+          </radialGradient>
+        </defs>
+      </svg>
+    </section>
+
+    <section id="definition" class="definition" aria-live="polite"></section>
+
+    <section class="footer">
+      <button id="btnReplay" class="btn">↻ New Round</button>
+    </section>
+  
+    <!-- Start Instructions Modal -->
+    <div id="startModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="card">
+        <h2 id="modalTitle">How to Play — Genre Grab!</h2>
+        <p id="modalSub">Difficulty: <strong id="modalDiff">Grade 7</strong></p>
+        <ul>
+          <li>Click the <strong>5 bubbles</strong> that are valid <em>genres</em> or <em>literary devices</em>.</li>
+          <li>Ignore the distractors (random objects/terms).</li>
+          <li>Hover to see a <strong>glow</strong>, then click to <strong>pop</strong> the bubble.</li>
+          <li>Finish before the timer ends.</li>
+        </ul>
+        <div class="actions">
+          <button class="btn" id="btnCancel">Cancel</button>
+          <button class="btn primary" id="btnGo">Start Round</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 🎵 Background Music Placeholder -->
+  <!-- ilagay mo lang 'bgm.mp3' sa parehong folder; auto-loop ito pag Start -->
+  <audio id="bgm" src="soundbg.mp3" preload="auto" loop></audio>
+
+  <template id="bubbleTpl">
+    <g class="bubble">
+      <circle r="70" fill="url(#bubbleGrad)" stroke="#e7f6ff" stroke-width="2" filter="url(#bubbleGlow)"></circle>
+      <text class="label" dominant-baseline="middle" text-anchor="middle"></text>
+    </g>
+  </template>
+
+  <script src="game.js"></script>
+
+  <!-- 🎧 BGM control script -->
+  <script>
+    const bgm = document.getElementById('bgm');
+    const btnGo = document.getElementById('btnGo');
+
+    function startBGM() {
+      if (!bgm) return;
+      bgm.volume = 0.25;  // adjust volume
+      const playPromise = bgm.play();
+      if (playPromise && playPromise.catch) playPromise.catch(() => {});
+    }
+
+    function stopBGM() {
+      if (!bgm) return;
+      bgm.pause();
+    }
+
+    // Play music when user clicks "Start Round"
+    if (btnGo) {
+      btnGo.addEventListener('click', () => {
+        startBGM();
+      });
+    }
+  </script>
+</body>
+</html>

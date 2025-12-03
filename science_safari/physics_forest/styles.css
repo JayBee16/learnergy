@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif; background:#0b1d16; color:#fff}
+
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(5,16,8,.65);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:36px;height:36px;border-radius:10px;background:#2aa06a;display:grid;place-items:center;font-weight:900}
+.title{line-height:1}.title small{opacity:.85}
+.actions{display:flex;gap:8px}
+.btn{background:#1f5f43;color:#fff;border:1px solid #3aa177;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+
+.screen{padding:16px;display:flex;justify-content:center}
+.poster{width:100%;max-width:1280px;position:relative}
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.bins{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 4% 4%;z-index:5;pointer-events:none}
+.basket-wrap{position:relative;width:min(24vw,26%);height:36%;display:grid;place-items:center;pointer-events:auto}
+.basket{width:100%;height:100%;opacity:.95}
+.label{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:rgba(3,10,5,.6);border:1px solid rgba(255,255,255,.2);font-weight:900;letter-spacing:.4px;text-transform:uppercase}
+.label.pull{color:#b9fbc0}.label.push{color:#c6e3ff}
+.pbar{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);width:70%;height:10px;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.35);border-radius:999px;overflow:hidden}
+.pbar>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,#60a5fa,#22c55e)}
+.dropzone{position:absolute;inset:18% 10% 20% 10%;pointer-events:auto}
+
+.items{position:absolute;inset:0;z-index:6}
+.item{position:absolute;cursor:grab;user-select:none}
+/* Transparent emoji: NO white backing */
+.item .icon{font-size:72px;line-height:1;display:inline-block;padding:0;background:transparent;border-radius:0;color:#111;text-shadow:0 2px 2px rgba(255,255,255,.35)}
+.item.dragging .icon{transform:scale(1.1);filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+
+.item.bad .icon{outline:3px solid #ef4444; outline-offset:4px}
+
+.hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:8px 12px;border-radius:10px;background:rgba(6,18,10,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(3px)}
+.tip{opacity:.85}
+
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+
+dialog{border:none;border-radius:16px;padding:18px 20px;background:linear-gradient(180deg,#0a2016,#134c37);color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg-actions{display:flex;gap:10px;justify-content:center;margin-top:10px}
+
+/* Checkmark badge when correct */
+.item.correct .checkmark{
+  position:absolute;
+  bottom:-6px;
+  right:-6px;
+  background:#22c55e;
+  color:#fff;
+  font-size:28px;
+  border-radius:50%;
+  width:28px;
+  height:28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);
+}
+
+/* Fade-out animation when sorted correctly (no stacking in basket) */
+.item.gone{opacity:0; transform:scale(.9); transition:opacity .25s ease, transform .25s ease; pointer-events:none}
+
+
+@keyframes shake {
+  0% { transform: translateX(0) rotate(0); }
+  20% { transform: translateX(-8px) rotate(-2deg); }
+  40% { transform: translateX(8px) rotate(2deg); }
+  60% { transform: translateX(-6px) rotate(-1.5deg); }
+  80% { transform: translateX(6px) rotate(1.5deg); }
+  100% { transform: translateX(0) rotate(0); }
+}
+.item.shake .icon{ animation: shake .3s ease; }

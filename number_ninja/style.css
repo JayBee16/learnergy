@@ -1,0 +1,56 @@
+/* v11 — Placeholder correct SFX + real fruit split effect */
+:root { --panel:#131735; --accent:#6ee7ff; --text:#e5e7eb; --shadow:0 10px 30px rgba(0,0,0,.35); }
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,'Helvetica Neue',Arial;color:var(--text);background:linear-gradient(180deg,#0c0f22,#090b1a);overflow:hidden}
+#game{max-width:1200px;height:100vh;margin:0 auto;display:grid;grid-template-rows:auto 1fr;padding:10px 16px;gap:10px}
+.hud{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:16px;box-shadow:var(--shadow);backdrop-filter:blur(6px);flex-wrap:wrap;gap:8px}
+#question{font-weight:800;font-size:clamp(18px,3.5vw,28px);letter-spacing:.5px;text-shadow:0 2px 12px rgba(110,231,255,.3)}
+.stats{display:flex;gap:10px;align-items:center;font-weight:700;flex-wrap:wrap}
+#progress,#score,#timer,#lives{padding:6px 10px;border-radius:10px;background:rgba(0,0,0,.25)}
+.btn{margin-top:0;padding:10px 12px;border:none;font-weight:800;border-radius:10px;background:linear-gradient(90deg,var(--accent),#9ae6ff);color:#00101a;cursor:pointer;box-shadow:0 8px 18px rgba(110,231,255,.22)}
+.btn.small{padding:8px 10px;font-size:14px}
+.btn[aria-pressed="false"]{filter:grayscale(.5) brightness(.9)}
+
+#playfield{position:relative;overflow:hidden;border-radius:18px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08);
+  background-image:
+    linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.45)),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0px, rgba(0,0,0,0.06) 2px, transparent 2px, transparent 80px),
+    linear-gradient(90deg, #b98147, #c08a52 20%, #b2773f 50%, #bf8a55 80%, #b98147);
+  background-size:cover;background-position:center}
+
+#sliceCanvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+
+.falling-number{position:absolute;width:92px;height:92px;display:grid;place-items:center;user-select:none;cursor:crosshair;will-change:transform,top,left;z-index:3;
+  top:-120px; /* start above */
+  animation: fall var(--dur,4s) linear var(--delay,0s) infinite;
+}
+@keyframes fall{from{top:-120px} to{top:calc(100% + 120px)}}
+.fruitSvg{width:92px;height:92px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.numLabel{position:absolute;font-weight:900;font-size:28px;color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.65);pointer-events:none;z-index:4}
+
+/* Confetti + Splits above everything */
+.confetti-piece{position:absolute;border-radius:2px;pointer-events:none;z-index:10}
+
+.split-container{position:absolute;width:92px;height:92px;pointer-events:none;z-index:8}
+.fruit-half{position:absolute;top:0;height:92px;overflow:hidden}
+.fruit-half svg{position:absolute;top:0;left:0;width:92px;height:92px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.fruit-half.left{left:0;width:46px}
+.fruit-half.right{left:46px;width:46px}
+.fruit-half.right svg{left:-46px}
+
+@keyframes splitLeft{to{transform:translate(-40px,80px) rotate(-25deg);opacity:.75}}
+@keyframes splitRight{to{transform:translate(40px,80px) rotate(25deg);opacity:.75}}
+
+.slice-pop{animation:pop .18s ease-out}
+@keyframes pop{from{transform:scale(.92);opacity:.95}to{transform:scale(1.06);opacity:1}}
+
+.overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(15,18,38,.8),rgba(15,18,38,.8));opacity:0;pointer-events:none;transition:opacity .25s ease}
+.overlay.visible{opacity:1;pointer-events:auto}
+.panel{width:min(520px,92vw);background:var(--panel);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:22px 22px 18px;box-shadow:var(--shadow)}
+.rules li{margin:6px 0}
+.summary{display:flex;gap:14px;margin:10px 0 4px;font-weight:700}
+#finalScore,#finalTime{background:rgba(0,0,0,.25);border-radius:10px;padding:8px 10px}
+
+@media (orientation:portrait){
+  #game.landscape-hint::after{content:"Rotate to landscape for a better experience";position:fixed;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.75);font-weight:900;letter-spacing:.5px;z-index:9999}
+}

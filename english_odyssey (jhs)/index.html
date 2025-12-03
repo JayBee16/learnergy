@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>English Odyssey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="theme-intro">
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🪶</div>
+        <div class="title">
+          <strong>English Odyssey</strong>
+          <small>Explore • Learn • Speak</small>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" id="btnFullscreen" title="Fullscreen" aria-label="Toggle Fullscreen">⛶</button>
+        <button class="btn" id="btnMusic" title="Toggle Music" aria-label="Toggle Music">🔇</button>
+      </div>
+    </header>
+
+    <main class="screen visible" id="home" aria-label="World Map">
+      <div class="hero-img" id="heroMap">
+        <img src="english_odyssey_map.png" alt="English Odyssey world map with floating islands" />
+
+        <!-- ICONS BESIDE ISLANDS -->
+        <a class="hotspot-icon tight hs-lit" data-tip="Literature Lagoon" href="literature_lagoon/index.html" aria-label="Go to Literature Lagoon">
+          <span class="ico" role="img" aria-hidden="true">🧪</span>
+        </a>
+        <a class="hotspot-icon tight hs-speech" data-tip="Speech Summit" href="speech_summit/index.html" aria-label="Go to Speech Summit">
+          <span class="ico" role="img" aria-hidden="true">🎤</span>
+        </a>
+        <a class="hotspot-icon tight hs-gram" data-tip="Grammar Grove" href="grammar_grove/index.html" aria-label="Go to Grammar Grove">
+          <span class="ico" role="img" aria-hidden="true">🧠</span>
+        </a>
+
+        <!-- BIG INVISIBLE HITBOXES OVER ISLAND LABEL AREAS -->
+        <button class="zone-hit zh-lit"  aria-label="Open Literature Lagoon"></button>
+        <button class="zone-hit zh-speech" aria-label="Open Speech Summit"></button>
+        <button class="zone-hit zh-gram" aria-label="Open Grammar Grove"></button>
+      </div>
+      <div class="map-hint">– Choose a zone to explore –</div>
+    </main>
+
+    <footer class="footer">
+      © 2025 English Odyssey • Created for Learning Adventures
+    </footer>
+  </div>
+
+  <audio id="bgmusic" src="bgmusic.mp3" type="audio/mpeg" loop preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>

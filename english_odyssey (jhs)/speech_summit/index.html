@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Speech Summit — Speak Smart!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <img id="bg2" src="assets/game_bg2.png" alt="" aria-hidden="true" class="bg" />
+  <audio id="bgm" src="assets/audio/bgm.wav" preload="auto" loop></audio>
+  <audio id="sfx-correct" src="assets/audio/correct.mp3" preload="auto"></audio>
+  <audio id="sfx-wrong"   src="assets/audio/wrong.wav"   preload="auto"></audio>
+
+  <div id="splash">
+    <img src="assets/game_bg.png" alt="Speech Summit" />
+  </div>
+
+  <div class="modal open" id="difficultyModal" role="dialog" aria-modal="true" aria-labelledby="diffTitle">
+    <div class="inner">
+      <h2 id="diffTitle">Speech Summit</h2>
+      <p class="sub">Select your grade and start a 5-question round. Aim for <strong>4 correct</strong> to win!</p>
+      <div class="row">
+        <label for="gradeSel">Grade:</label>
+        <select id="gradeSel">
+          <option value="7">Grade 7</option>
+          <option value="8">Grade 8</option>
+          <option value="9">Grade 9</option>
+          <option value="10">Grade 10</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="timerSel">Timer per question:</label>
+        <select id="timerSel">
+          <option value="12">12s</option>
+          <option value="15" selected>15s</option>
+          <option value="20">20s</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Start ▶</button>
+        <button id="muteBtn" class="btn">Toggle Mute (M)</button>
+      </div>
+      <small class="muted">Keys: <b>1–4</b> answer • <b>Space</b> Next • <b>M</b> Mute</small>
+    </div>
+  </div>
+
+  <div class="app" role="application" aria-label="Speak Smart Game">
+    <header>
+      <div class="title">🗣️ Speech Summit!</div>
+      <div class="stats">
+        <div class="pill">📚 Grade: <strong id="gradeNow">—</strong></div>
+        <div class="pill">❓ <span id="qnum">0</span>/<span id="qtotal">5</span></div>
+        <div class="pill">✅ <span id="correctCount">0</span> / Goal 4</div>
+        <div class="pill">⏱️ <span id="timeLeft">0</span>s</div>
+      </div>
+      <div class="powerups">
+        <button id="pu5050" class="btn pu">50/50</button>
+        <button id="puClue" class="btn pu">Clue</button>
+      </div>
+    </header>
+
+    <div class="timer"><div id="bar"></div></div>
+
+    <section class="q-card">
+      <div id="prompt" class="sentence">—</div>
+      <div id="choices" class="choices"></div>
+      <div id="clueBox" class="clue hidden"></div>
+    </section>
+
+    <div class="controls">
+      <button id="nextBtn" class="btn primary" disabled>Next →</button>
+    </div>
+
+    <div class="footer">
+      Power-ups usable once per round. Clue shows a hint; 50/50 removes two wrong answers.
+    </div>
+  </div>
+
+  <div class="modal" id="endModal" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="inner">
+      <h2 id="endTitle">Round Complete</h2>
+      <p id="resultLine"></p>
+      <div class="review" id="review"></div>
+      <div class="actions">
+        <button id="playAgain" class="btn">Play Again</button>
+        <button id="changeDiff" class="btn">Change Grade</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

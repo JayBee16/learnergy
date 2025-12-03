@@ -1,0 +1,111 @@
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Inter,Roboto,Helvetica,Arial,sans-serif;background:#0b1630;color:#e7f0ff}
+.topbar{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:10px 16px;background:rgba(10,17,38,.7);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.12)}
+.brand{display:flex;gap:10px;align-items:center}
+.logo{width:36px;height:36px;border-radius:10px;background:#4f8cff;display:grid;place-items:center;font-weight:900}
+.title small{opacity:.9}
+.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:#132957;color:#fff;border:1px solid #2b59a8;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+select.btn{padding-right:32px}
+
+.screen{padding:16px;display:flex;justify-content:center}
+.poster{width:100%;max-width:1280px;position:relative}
+.stage{position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* Bins (now 2x2 grid for 4 branches) */
+.bins{position:absolute;inset:auto 0 3% 0;display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:18px;padding:0 3%;z-index:5}
+@media (max-width:900px){ .bins{position:absolute;inset:auto 0 3% 0;display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:18px;padding:0 3%;z-index:5} }
+.box{background:rgba(10,28,64,.55);border:3px solid rgba(255,255,255,.18);border-radius:16px;backdrop-filter:blur(4px);padding:12px 12px 26px;position:relative;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+.box .label{position:absolute;top:-12px;left:12px;background:#132957;border:2px solid rgba(255,255,255,.18);padding:7px 12px;border-radius:12px;font-weight:900;letter-spacing:.35px}
+.dropzone{position:relative;min-height:120px;border:3px dashed rgba(255,255,255,.18);border-radius:12px;display:grid;place-items:center;color:#d8e7ff;opacity:.95;transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease}
+
+/* Category colors */
+.box[data-cat="biology"]{--c:#22c55e}
+.box[data-cat="chemistry"]{--c:#60a5fa}
+.box[data-cat="physics"]{--c:#f59e0b}
+.box[data-cat="earth"]{--c:#a78bfa}
+.box{border-color:color-mix(in oklab, var(--c), #ffffff 30%)}
+.box .label{background:color-mix(in oklab, var(--c), #0e1b3a 60%);border-color:color-mix(in oklab, var(--c), #ffffff 15%)}
+.dropzone{border-color:color-mix(in oklab, var(--c), #ffffff 25%)}
+.box.hot,.dropzone.hot{transform:scale(1.03);box-shadow:0 0 0 4px color-mix(in oklab, var(--c), transparent 50%),0 14px 24px rgba(0,0,0,.35)}
+.dropzone.glow{box-shadow:inset 0 0 22px color-mix(in oklab, var(--c), transparent 55%),0 0 0 4px color-mix(in oklab, var(--c), transparent 55%)}
+
+/* Items */
+.items{position:absolute;inset:0;z-index:6}
+.item{position:absolute;cursor:grab;user-select:none}
+.item .icon{font-size:20px;line-height:1;display:inline-block;padding:12px 16px;border-radius:12px;background:rgba(255,255,255,.98);color:#0b1630;border:2px solid rgba(0,0,0,.1);font-weight:800;letter-spacing:.2px}
+.item.dragging .icon{transform:scale(1.08);filter:drop-shadow(0 8px 16px rgba(0,0,0,.45))}
+
+/* Feedback */
+.item.bad .icon{outline:3px solid #ef4444;outline-offset:4px}
+.item.correct .checkmark{position:absolute;bottom:-6px;right:-6px;background:#22c55e;color:#fff;font-size:20px;border-radius:50%;width:22px;height:22px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.item.gone{opacity:0;transform:scale(.9);transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+
+/* HUD */
+.hud{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:12px;padding:8px 12px;border-radius:10px;background:rgba(12,22,44,.55);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(3px)}
+.tip{opacity:.9}
+
+/* Confetti */
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:9999}
+
+/* Dialogs */
+dialog{border:none;border-radius:16px;padding:18px 20px;background:linear-gradient(180deg,#0b1734,#113064);color:#fff;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.dlg-actions{display:flex;gap:10px;justify-content:center;margin-top:10px}
+
+.kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0f2149;border:1px solid #2b59a8;color:#cfe0ff;padding:2px 6px;border-radius:6px}
+
+/* Upgraded dropzone visuals */
+.dropzone{
+  min-height:140px;
+  background:
+    radial-gradient(120px 60px at 10% 10%, rgba(255,255,255,.10), transparent 60%),
+    radial-gradient(140px 80px at 80% 20%, rgba(255,255,255,.08), transparent 60%),
+    linear-gradient(180deg, rgba(13,28,64,.65), rgba(10,20,44,.55));
+  border:2.5px solid color-mix(in oklab, var(--c), #ffffff 15%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06), 0 12px 28px rgba(0,0,0,.45);
+  backdrop-filter: blur(6px) saturate(1.1);
+  letter-spacing:.25px;
+  font-weight:800;
+  border-radius:16px;
+}
+.dropzone::after{
+  content:"";
+  position:absolute;inset:6px;
+  border-radius:12px;
+  background-image: repeating-linear-gradient(135deg, rgba(255,255,255,.04) 0 12px, transparent 12px 24px);
+  pointer-events:none;
+}
+.box .label{
+  text-shadow:0 2px 10px rgba(0,0,0,.35);
+}
+/* Lives HUD */
+.lives{display:flex;gap:6px;align-items:center}
+.heart{font-size:18px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.heart.off{opacity:.35}
+
+/* v3: compact dropzones with prominent category name */
+.bins{gap:14px}
+.box{padding:10px 10px 18px;border-radius:14px}
+.box .label{font-size:16px;padding:6px 10px;border-radius:10px}
+.dropzone{
+  min-height:92px;
+  border-radius:14px;
+  padding:10px;
+}
+.dropzone::before{
+  /* Big, subtle category name watermark */
+  content: attr(data-title);
+  position:absolute; inset:0; display:grid; place-items:center;
+  font-weight:900;
+  letter-spacing:.6px;
+  font-size: clamp(16px, 3.6vw, 26px);
+  color: rgba(255,255,255,.08);
+  pointer-events:none;
+  text-transform:uppercase;
+}
+.dropzone.compact{min-height:84px}

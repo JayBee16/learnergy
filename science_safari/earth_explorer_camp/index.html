@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Earth Quest — Creative Landform</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar forest">
+  <div class="brand">
+    <span class="logo">🌲</span>
+    <div class="title">
+      <strong>Earth Explorer Camp</strong>
+      <small>Creative Builder</small>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="musicBtn" class="icon-btn" title="Music">🔇</button>
+    <button id="fsBtn" class="icon-btn" title="Fullscreen">⛶</button>
+  </div>
+</header>
+
+<main class="screen">
+  <div class="poster">
+    <canvas id="confetti" class="confetti"></canvas>
+    <div id="board" class="board">
+      <img class="bg" src="assets/camp_bg.svg" alt="Background"/>
+    </div>
+
+    <div id="pieces" class="tray">
+      <!-- SKY (Sun once; Cloud & Bird multi) -->
+      <img draggable="true" class="piece" data-zone="sky" data-multi="false" data-w="12" data-h="12" src="assets/sun.svg" alt="Sun" title="Sun (sky)"/>
+      <img draggable="true" class="piece" data-zone="sky" data-multi="true"  data-w="16" data-h="10" src="assets/cloud.svg" alt="Cloud" title="Cloud (sky)"/>
+      <img draggable="true" class="piece" data-zone="sky" data-multi="true"  data-w="14" data-h="8"  src="assets/bird.svg" alt="Bird" title="Bird (sky)"/>
+      <!-- LAND (Mountain now multi) -->
+      <img draggable="true" class="piece" data-zone="land" data-multi="true"  data-w="30" data-h="26" src="assets/mountain.svg" alt="Mountain" title="Mountain (land)"/>
+      <img draggable="true" class="piece" data-zone="land" data-multi="false" data-w="30" data-h="26" src="assets/volcano.svg" alt="Volcano" title="Volcano (land)"/>
+      <img draggable="true" class="piece" data-zone="land" data-multi="true"  data-w="20" data-h="28" src="assets/tree.svg" alt="Tree" title="Tree (land)"/>
+      <img draggable="true" class="piece" data-zone="land" data-multi="true"  data-w="18" data-h="26" src="assets/pine.svg" alt="Pine" title="Pine Tree (land)"/>
+      <img draggable="true" class="piece" data-zone="land" data-multi="true"  data-w="20" data-h="12" src="assets/bush.svg" alt="Bush" title="Bush (land)"/>
+      <img draggable="true" class="piece" data-zone="land" data-multi="true"  data-w="26" data-h="14" src="assets/lake.svg" alt="Lake" title="Lake (land)"/>
+      <img draggable="true" class="piece" data-zone="land" data-multi="false" data-w="18" data-h="18" src="assets/hut.svg" alt="Hut" title="Hut (land)"/>
+    </div>
+
+    <div class="actions">
+      <button class="btn" id="finalizeBtn">Finalize My Creation</button>
+      <button class="btn ghost-btn" id="resetBtn">Reset</button>
+    </div>
+  </div>
+</main>
+
+<!-- Intro Modal -->
+<dialog id="introDlg" class="intro">
+  <div class="intro-card">
+    <h2>Welcome to Earth Quest! 🌍</h2>
+    <p>Drag and drop objects to build your own landform.</p>
+    <ul>
+      <li>Place <strong>sky objects</strong> (Sun, Clouds, Birds) in the blue sky.</li>
+      <li>Place <strong>land objects</strong> (Mountains, Trees, Bushes, Lakes, Volcano, Hut) on the green ground.</li>
+      <li>You can use multiple clouds, trees, bushes, and lakes — be creative!</li>
+      <li>When you’re happy, press <strong>Finalize</strong> to celebrate your masterpiece.</li>
+    </ul>
+    <button class="btn" id="startBtn">Start Building</button>
+  </div>
+</dialog>
+
+<!-- Success Modal -->
+<dialog id="successDlg" class="intro">
+  <div class="intro-card">
+    <h2>Wow! Your landform looks amazing! 🎉</h2>
+    <p>Great job exploring Earth’s features. Want to make another one?</p>
+    <button class="btn" id="playAgainBtn">Build Again</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

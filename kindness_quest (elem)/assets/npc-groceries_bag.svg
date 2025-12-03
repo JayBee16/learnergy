@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 300">
+  <circle cx="120" cy="90" r="42" fill="#ffd7b5" stroke="#e6b48e" stroke-width="2"/>
+  <rect x="76" y="130" width="88" height="90" rx="16" fill="#ef4444" />
+  <rect x="86" y="216" width="26" height="50" rx="10" fill="#374151"/>
+  <rect x="128" y="216" width="26" height="50" rx="10" fill="#374151"/>
+  <g id="poseNeutral">
+    <path d="M76 150 Q50 170 58 190" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M164 150 Q190 170 182 190" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="104" cy="82" r="4"/><circle cx="136" cy="82" r="4"/><path d="M106 98 Q120 112 134 98" stroke="#000" stroke-width="3" fill="none"/></g>
+  <g id="poseConcerned" style="display:none">
+    <path d="M76 150 Q50 140 46 155" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M164 150 Q190 140 194 155" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="104" cy="82" r="4"/><circle cx="136" cy="82" r="4"/><path d="M106 102 Q120 92 134 102" stroke="#000" stroke-width="3" fill="none"/></g>
+  <g id="poseHappy" style="display:none">
+    <path d="M76 150 Q50 120 58 90" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M164 150 Q190 120 182 90" stroke="#ffd7b5" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="104" cy="82" r="4"/><circle cx="136" cy="82" r="4"/><path d="M104 102 Q120 122 136 102" stroke="#000" stroke-width="4" fill="none"/></g>
+  <path d="M176 176 h44 v32 a8 8 0 0 1 -8 8 h-28 a8 8 0 0 1 -8 -8z" fill="#ef4444"/><path d="M188 176 q10 -12 20 0" stroke="#b91c1c" stroke-width="6"/>
+</svg>

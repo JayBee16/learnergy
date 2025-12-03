@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biology Bay — Sort It Out!</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🧬</span>
+      <div class="title">
+        <strong>Biology Bay</strong>
+        <small>Sort It Out!</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="resetBtn">↺ Reset</button>
+      <button class="btn" id="fsBtn">🖵 Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="screen">
+    <div class="poster-wrap">
+      <canvas id="confetti" class="confetti"></canvas>
+      <div class="stage" id="stage" aria-label="Biology Bay game area">
+        
+        <img class="bg contain" src="biology_bay_bg.png" alt="Biology Bay background" />
+
+        <!-- NETS -->
+        <section class="nets">
+          <div class="net-wrap left">
+            <svg class="net" viewBox="0 0 420 360" aria-hidden="true">
+              <defs>
+                <pattern id="meshA" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M0 12 L12 0 M12 24 L24 12 M0 24 L24 0" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+                </pattern>
+                <linearGradient id="rimA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#6b6b6b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="url(#meshA)" opacity="0.75" />
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="none" stroke="url(#rimA)" stroke-width="14"/>
+              <path d="M40,100 C60,180 100,300 210,330 C320,300 360,180 380,100"
+                    fill="url(#meshA)" opacity="0.75" stroke="url(#rimA)" stroke-width="10"/>
+              <rect x="-40" y="65" width="220" height="16" rx="8" ry="8" fill="#6b4f2a" stroke="#3d2a12" stroke-width="6" />
+            </svg>
+            <div class="label living">Living</div>
+            <div class="dropzone" id="drop-living"></div>
+          </div>
+
+          <div class="net-wrap right">
+            <svg class="net" viewBox="0 0 420 360" aria-hidden="true">
+              <defs>
+                <pattern id="meshB" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M0 12 L12 0 M12 24 L24 12 M0 24 L24 0" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+                </pattern>
+                <linearGradient id="rimB" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#6b6b6b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="url(#meshB)" opacity="0.75" />
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="none" stroke="url(#rimB)" stroke-width="14"/>
+              <path d="M40,100 C60,180 100,300 210,330 C320,300 360,180 380,100"
+                    fill="url(#meshB)" opacity="0.75" stroke="url(#rimB)" stroke-width="10"/>
+              <rect x="240" y="65" width="220" height="16" rx="8" ry="8" fill="#6b4f2a" stroke="#3d2a12" stroke-width="6" />
+            </svg>
+            <div class="label nonliving">Non-Living</div>
+            <div class="dropzone" id="drop-nonliving"></div>
+          </div>
+        </section>
+
+        <!-- ICONS -->
+        <section class="items-layer" id="itemsLayer"></section>
+
+        <div class="hud">
+          <div class="score">Score: <span id="score">0</span>/10</div>
+          <div class="goal">Goal: Sort them all to win.</div>
+          <div class="message" id="message">Drag each item into the correct net.</div>
+        </div>
+
+        <dialog id="successDlg">
+          <h2>Great job! 🎉</h2>
+          <p>You got it all correct!.</p>
+          <div class="dlg-actions">
+            <button class="btn" id="playAgainBtn">Play Again</button>
+            <a class="btn link" href="../index.html">Back to Map</a>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </main>
+
+  <!-- INTRO DIALOG -->
+  <dialog id="introDlg" class="intro">
+    <div class="intro-content">
+      <h2>Welcome to Biology Bay! 🌿🦋</h2>
+      <ul class="intro-list">
+        <li>🎯 Drag each picture into the correct net.</li>
+        <li>🧺 <b>Living</b> → Living Net</li>
+        <li>🧺 <b>Non-Living</b> → Non-Living Net</li>
+        <li>✅ Sort them all to win!</li>
+      </ul>
+      <button class="btn" id="proceedBtn">Proceed</button>
+    </div>
+  </dialog>
+
+  <!-- MAIN GAME SCRIPT -->
+  <script src="script.js"></script>
+
+  <!-- ⭐ POINTS FUNCTION -->
+  <script>
+  function awardPoints(points) {
+    fetch('../award_points.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: 'points=' + points
+    })
+    .then(r => r.text())
+    .then(txt => console.log("Points awarded:", txt))
+    .catch(err => console.error(err));
+  }
+  </script>
+
+  <!-- ⭐ WIN DETECTOR (GUARANTEED WORKING) -->
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+
+    const scoreElem = document.getElementById("score");
+
+    if (scoreElem) {
+      const obs = new MutationObserver(() => {
+        let s = parseInt(scoreElem.textContent);
+        if (s === 10) {
+          awardPoints(20);
+          console.log("✔ POINTS AWARDED — Score reached 10");
+        }
+      });
+      obs.observe(scoreElem, { childList: true });
+    }
+
+  });
+  </script>
+
+  <!-- background music script -->
+  <script>
+    const bgm = new Audio('bgmusic.mp3');
+    bgm.loop = true;
+    let musicOn = false;
+
+    const musicBtn = document.createElement('button');
+    musicBtn.className = 'btn';
+    musicBtn.id = 'musicBtn';
+    musicBtn.textContent = '🔇 Music';
+    document.querySelector('.actions').appendChild(musicBtn);
+
+    musicBtn.addEventListener('click', () => {
+      if (musicOn) {
+        bgm.pause();
+        musicOn = false;
+        musicBtn.textContent = '🔇 Music';
+      } else {
+        bgm.play();
+        musicOn = true;
+        musicBtn.textContent = '🔊 Music';
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const proceedBtn = document.getElementById('proceedBtn');
+      if (proceedBtn) {
+        proceedBtn.addEventListener('click', () => {
+          try {
+            bgm.play();
+            musicOn = true;
+            musicBtn.textContent = '🔊 Music';
+          } catch (e) {
+            console.log('Autoplay blocked');
+          }
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

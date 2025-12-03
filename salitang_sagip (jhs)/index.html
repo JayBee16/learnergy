@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Salitang Sagip: Tuklasin ang Tamang Gamit!</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <img id="bg" class="bg" src="assets/game_bg.png" alt="" aria-hidden="true"/>
+  <img id="bg2" class="bg top" src="assets/game_bg2.png" alt="" aria-hidden="true"/>
+
+  <audio id="bgm" src="assets/audio/bgm.wav" preload="auto" loop></audio>
+  <audio id="sfx-correct" src="assets/audio/correct.mp3" preload="auto"></audio>
+  <audio id="sfx-wrong" src="assets/audio/wrong.wav" preload="auto"></audio>
+
+
+
+  <div class="modal open" id="difficultyModal" role="dialog" aria-modal="true" aria-labelledby="diffTitle">
+    <div class="inner">
+      <h2 id="diffTitle">Salitang Sagip: Tuklasin ang Tamang Gamit!</h2>
+      <p class="sub">Pumili ng baitang. Kumpletuhin ang <b>8</b> pangungusap; kailangan ng <b>6 tamang sagot</b> para manalo.</p>
+      <div class="row">
+        <label for="gradeSel">Baitang:</label>
+        <select id="gradeSel">
+          <option value="7">Grade 7 — Pangkaraniwang salita</option>
+          <option value="8">Grade 8 — Talinghaga at sawikain</option>
+          <option value="9">Grade 9 — Tono at estilo</option>
+          <option value="10">Grade 10 — Masining/akademikong gamit</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="timerSel">Oras kada tanong:</label>
+        <select id="timerSel">
+          <option value="0" selected>Walang timer</option>
+          <option value="12">12s</option>
+          <option value="15">15s</option>
+          <option value="20">20s</option>
+        </select>
+      </div>
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Start ▶</button>
+        <button id="muteBtn" class="btn">Toggle Mute (M)</button>
+      </div>
+      <small class="muted">Keys: <b>1–4</b> sagot • <b>Space</b> Next • <b>M</b> Mute</small>
+    </div>
+  </div>
+
+  <div class="app" role="application" aria-label="Salitang Sagip Game">
+    <header>
+      <div class="title">🗣️ Salitang Sagip</div>
+      <div class="stats">
+        <div class="pill">📚 Baitang: <strong id="gradeNow">—</strong></div>
+        <div class="pill">❓ <span id="qnum">0</span>/<span id="qtotal">8</span></div>
+        <div class="pill">✅ <span id="correctCount">0</span> / Goal 6</div>
+        <div class="pill timer-pill hidden">⏱️ <span id="timeLeft">0</span>s</div>
+      </div>
+    </header>
+
+    <div class="timer hidden"><div id="bar"></div></div>
+
+    <section class="q-card">
+      <div id="prompt" class="sentence">—</div>
+      <div class="drop-line">
+        <span class="pre"></span>
+        <span id="dropzone" class="drop" aria-dropeffect="move" tabindex="0">____</span>
+        <span class="post"></span>
+      </div>
+      <div id="choices" class="choices"></div>
+      <div id="clueBox" class="clue hidden"></div>
+    </section>
+
+    <div class="controls">
+      <button id="clueBtn" class="btn">Clue</button>
+      <button id="fiftyBtn" class="btn">50/50</button>
+      <button id="nextBtn" class="btn primary" disabled>Next →</button>
+    </div>
+
+    <div class="footer">
+      I-drag ang tamang salita papunta sa patlang (o i-click). Clue/50-50: isang beses bawat tanong.
+    </div>
+  </div>
+
+  <div class="modal" id="endModal" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="inner">
+      <h2 id="endTitle">Round Complete</h2>
+      <p id="resultLine"></p>
+      <div class="review" id="review"></div>
+      <div class="actions">
+        <button id="playAgain" class="btn">Ulitin</button>
+        <button id="changeDiff" class="btn">Palitan ang Baitang</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

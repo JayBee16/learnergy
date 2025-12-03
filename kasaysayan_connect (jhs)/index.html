@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kasaysayan Connect: Sino, Kailan, Saan?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div id="confetti"></div>
+  <header class="app-header">
+    <h1>🗺️ Kasaysayan Connect: <span class="sub">Sino, Kailan, Saan?</span></h1>
+    <p class="tagline">Click in order: <b>Bayani / Pinuno → Petsa (may clue) → Lugar</b>. Target: <b>4 tama</b> sa <b>6 tries</b>.</p>
+  </header>
+
+  <section class="controls">
+    <label for="difficulty">🎛️ Antas (Baitang):</label>
+    <select id="difficulty" aria-label="Antas">
+      <option value="g7">Grade 7 – Pre-kolonyal & Maagang Kolonyal (PH)</option>
+      <option value="g8" selected>Grade 8 – Rebolusyon → Panahong Amerikano (PH)</option>
+      <option value="g9">Grade 9 – Makabagong Kasaysayan (PH)</option>
+      <option value="g10">Grade 10 – Timog-Silangang Asya & Pandaigdig</option>
+    </select>
+    <button id="newRound" class="primary" aria-label="New Round">🔄 New Round</button>
+    <button id="help" class="ghost" aria-haspopup="dialog">❓ How to Play</button>
+    <label class="switch" title="Background Music">
+      <input type="checkbox" id="bgmToggle">
+      <span class="slider"></span> BG Music
+    </label>
+  </section>
+
+  <section id="hud" role="status" aria-live="polite">
+    <div>✅ Tama: <span id="score">0</span>/4</div>
+    <div>🎯 Attempts: <span id="attempts">0</span>/6</div>
+    <div id="message" class="hint">Piliin ang BAYANI / PINUNO → PETSA → LUGAR para mag-match.</div>
+  </section>
+
+  <main class="board" id="board">
+    <svg id="lines" aria-hidden="true" preserveAspectRatio="none"></svg>
+    <div class="column" data-col="hero">
+      <h2 id="heroHeader">Bayaning Pilipino</h2>
+      <ul id="col-hero" class="card-list"></ul>
+    </div>
+    <div class="column" data-col="date">
+      <h2>Petsa o Panahon</h2>
+      <ul id="col-date" class="card-list"></ul>
+    </div>
+    <div class="column" data-col="place">
+      <h2>Lugar</h2>
+      <ul id="col-place" class="card-list"></ul>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <button id="shuffle" class="ghost">🔀 Shuffle</button>
+    <button id="giveUp" class="ghost">🙋 Reveal Answers</button>
+  </footer>
+
+  <dialog id="howto">
+    <h3>How to Play</h3>
+    <ol>
+      <li>Piliin ang antas (G7–G10) at pindutin ang <b>New Round</b>.</li>
+      <li>I-click ang <b>Bayani/Pinuno</b> → <b>Petsa</b> (may clue) → <b>Lugar</b>.</li>
+      <li>Need: <b>4 tama</b> sa <b>6 attempts</b>. Ang maling trio ay <b>naka-lock</b>.</li>
+    </ol>
+    <button id="closeHowto" class="primary">OK</button>
+  </dialog>
+
+  <dialog id="triviaDlg">
+    <h3 id="triviaTitle">Trivia</h3>
+    <p id="triviaText"></p>
+    <button id="triviaOk" class="primary">OK</button>
+  </dialog>
+
+  <dialog id="resultDlg">
+    <h3 id="resultTitle">Result</h3>
+    <p id="resultText"></p>
+    <button id="resultOk" class="primary">OK</button>
+  </dialog>
+
+  <!-- 🔊 File-based BG Music -->
+  <audio
+    id="bgmTag"
+    src="bgm.mp3"  <!-- siguraduhing tama ang path/filename -->
+    preload="auto"
+    loop
+    controls
+  ></audio>
+
+  <script src="script.js"></script>
+
+  <!-- 🔧 Inline JS: i-wire ang toggle sa <audio>, at i-off ang synth BGM para di magdoble -->
+  <script>
+    (function () {
+      const tag = document.getElementById('bgmTag');
+      const toggle = document.getElementById('bgmToggle');
+      const msg = document.getElementById('message');
+
+      if (!tag || !toggle) return;
+
+      // masarap sa tenga
+      tag.volume = 0.35;
+
+      // Kapag nag-toggle:
+      toggle.addEventListener('change', async () => {
+        // Patayin agad ang synth BGM kung meron (galing sa script.js)
+        if (typeof window.stopBGM === 'function') {
+          try { window.stopBGM(); } catch (_) {}
+        }
+
+        if (toggle.checked) {
+          try {
+            // user gesture galing sa toggle → usually allowed ang play
+            await tag.play();
+          } catch (e) {
+            // kung naka-block pa rin, sabihan lang
+            if (msg) msg.textContent = 'Tap/click once anywhere or press Play sa player para i-enable ang audio.';
+            // i-uncheck para di misleading ang state
+            toggle.checked = false;
+          }
+        } else {
+          tag.pause();
+        }
+      });
+
+      // Quality of life: kung naka-check ang toggle pero paused (due to autoplay),
+      // any user click sa page susubukang mag-play.
+      const tryResume = async () => {
+        if (toggle.checked && tag.paused) {
+          try {
+            await tag.play();
+            // once successful, di na kailangang makinig sa gestures
+            window.removeEventListener('pointerdown', tryResume, { capture: true });
+            window.removeEventListener('keydown', tryResume, { capture: true });
+          } catch (_) {}
+        }
+      };
+      window.addEventListener('pointerdown', tryResume, { capture: true });
+      window.addEventListener('keydown', tryResume, { capture: true });
+    })();
+  </script>
+</body>
+</html>

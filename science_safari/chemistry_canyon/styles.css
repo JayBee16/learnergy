@@ -1,0 +1,79 @@
+/* Chemistry Canyon — States of Matter (referenced from Biology Bay style) */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif; color:#fff; background:#08112d}
+
+.topbar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; background:linear-gradient(180deg,rgba(10,16,40,.92),rgba(10,16,40,.65)); border-bottom:1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px);
+}
+.brand{display:flex; gap:10px; align-items:center}
+.logo{font-size:24px; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:linear-gradient(180deg,#35d3d6,#6c8cff)}
+.title{display:flex; flex-direction:column; line-height:1}
+.title small{opacity:.85}
+.actions{display:flex; gap:8px}
+.btn{background:#17326c; color:#eaf3ff; border:1px solid #2d4aa1; padding:8px 10px; border-radius:10px; cursor:pointer; font-weight:700}
+
+.screen{padding:16px; display:flex; justify-content:center}
+.poster-wrap{width:100%; max-width:1280px; position:relative; overflow:hidden}
+.stage{
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:16px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.35); background:#000;
+}
+.bg.contain{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000}
+
+.nets{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:space-between; padding:0 3.6% 3.6%; pointer-events:none; z-index:5}
+.net-wrap{position:relative; width:min(26vw,28%); height:36%; display:grid; place-items:end center; pointer-events:auto}
+.net{width:100%; height:100%; opacity:.92}
+.label{
+  position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+  background:rgba(9,22,50,.7); padding:8px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+  font-weight:900; letter-spacing:.3px; text-transform:uppercase; box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.label.solid{color:#ffd8b0}
+.label.liquid{color:#b7e3ff}
+.label.gas{color:#e7d1ff}
+.dropzone{ position:absolute; inset:12% 10% 14% 10%; border-radius:18px; pointer-events:auto }
+
+.items-layer{ position:absolute; inset:0; z-index:6 }
+.item{ position:absolute; user-select:none; cursor:grab; }
+.item .icon{ font-size:72px; line-height:1; display:inline-block; pointer-events:auto; }
+
+/* Glow/feedback like Biology Bay */
+@keyframes sparkleRed {
+  0%   { filter: drop-shadow(0 0 0 rgba(255,70,70,0)) brightness(1) }
+  50%  { filter: drop-shadow(0 0 16px rgba(255,70,70,.9)) brightness(1.18) }
+  100% { filter: drop-shadow(0 0 0 rgba(255,70,70,0)) brightness(1) }
+}
+.item:not(.correct) .icon{ animation: sparkleRed 1.2s ease-in-out infinite; }
+.item.dragging .icon{ transform: scale(1.25); filter: drop-shadow(0 8px 16px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,80,80,.9)); animation: none; }
+.item.correct .icon{ filter: drop-shadow(0 0 20px rgba(80,255,150,1)); }
+.item.correct::after{
+  content: "✓";
+  position:absolute; top:-16px; right:-16px; width:34px; height:34px; border-radius:50%;
+  background:#2bff99; color:#063; font-weight:900; display:grid; place-items:center;
+  box-shadow:0 0 16px rgba(43,255,153,1);
+}
+
+.hud{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:12px; align-items:center;
+  background:rgba(5,14,40,.5); border:1px solid rgba(255,255,255,.12); padding:8px 12px; border-radius:12px; backdrop-filter: blur(4px);
+}
+.hud .score{font-weight:900}
+.hud .goal{opacity:.85}
+#message{min-width:260px; text-align:center; font-weight:800}
+
+dialog{ border:none; border-radius:16px; padding:18px 20px; background:linear-gradient(180deg,#07112c,#0b1a44); color:#fff; box-shadow:0 24px 60px rgba(0,0,0,.5)}
+dialog::backdrop{ background:rgba(0,0,0,.5) }
+.dlg-actions{ display:flex; gap:10px; justify-content:center; margin-top:10px }
+
+/* confetti canvas above everything */
+.confetti{ position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:9999 }
+
+
+/* Progress bars under labels */
+.pbar{ position:absolute; bottom:-30px; left:50%; transform:translateX(-50%); width:72%; height:10px;
+  background:rgba(255,255,255,.25); border:1px solid rgba(255,255,255,.35); border-radius:999px; overflow:hidden; }
+.pbar>span{ display:block; height:100%; width:0%;
+  background:linear-gradient(90deg, #60a5fa, #22c55e); }
+.net-wrap{ padding-bottom:22px; } /* give space for pbar */

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Science Safari</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Inline CSS para siguradong tabihan yung buttons */
+    .topbar .controls {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .topbar .controls .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 0.6rem;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body class="theme-intro">
+  <div class="app" id="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">🧭</div>
+        <div class="title">
+          <strong>Science Safari</strong>
+          <small>Explore • Play • Learn</small>
+        </div>
+      </div>
+      <div class="controls">
+        <!-- Maikli na labels -->
+        <button class="btn" id="btnFullscreen" title="Fullscreen">⛶</button>
+        <button class="btn" id="btnMusic" title="Toggle Music">🔇</button>
+      </div>
+    </header>
+
+    <main class="screen visible" id="home">
+      <div class="hero-img" id="heroMap">
+        <img src="science_safari_menu_landscape.png" alt="Science Safari map with 4 zones" />
+
+        <!-- ICONS -->
+        <a class="hotspot-icon hs-bio" href="biology_bay/index.html" aria-label="Biology Bay"> <span class="ico">🧬</span></a>
+        <a class="hotspot-icon hs-chem" href="chemistry_canyon/index.html" aria-label="Chemistry Canyon"> <span class="ico">🧪</span></a>
+        <a class="hotspot-icon hs-phys" href="physics_forest/index.html" aria-label="Physics_Forest"> <span class="ico">⚛</span></a>
+        <a class="hotspot-icon hs-earth" href="earth_explorer_camp/index.html" aria-label="earth_explorer_camp"> <span class="ico">🌎</span></a>
+
+        <!-- HITBOXES -->
+        <button class="zone-hit zh-bio"  aria-label="Biology title area"></button>
+        <button class="zone-hit zh-chem" aria-label="Chemistry title area"></button>
+        <button class="zone-hit zh-phys" aria-label="Physics title area"></button>
+        <button class="zone-hit zh-earth" aria-label="Earth title area"></button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      
+    </footer>
+  </div>
+
+  <!-- 🎵 Background Music -->
+  <audio id="bgmusic" src="bgmusic.mp3" type="audio/mpeg" loop preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

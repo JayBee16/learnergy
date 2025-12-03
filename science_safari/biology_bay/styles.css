@@ -1,0 +1,152 @@
+/* Biology Bay — overlay v3.7 (twinkle, sounds, bigger icons, new batch each round) */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif; color:#fff; background:#08112d}
+
+.topbar{
+  position:sticky; top:0; z-index:50; display:flex; align-items:center; justify-content:space-between;
+  padding:10px 16px; background:linear-gradient(180deg,rgba(10,16,40,.92),rgba(10,16,40,.65)); border-bottom:1px solid rgba(255,255,255,.14); backdrop-filter: blur(6px);
+}
+.brand{display:flex; gap:10px; align-items:center}
+.logo{font-size:24px; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; background:linear-gradient(180deg,#35d3d6,#6c8cff)}
+.title{display:flex; flex-direction:column; line-height:1}
+.title small{opacity:.85}
+.actions{display:flex; gap:8px}
+.btn{background:#17326c; color:#eaf3ff; border:1px solid #2d4aa1; padding:8px 10px; border-radius:10px; cursor:pointer; font-weight:700}
+
+.screen{padding:16px; display:flex; justify-content:center}
+.poster-wrap{width:100%; max-width:1280px}
+.stage{
+  position:relative; width:100%; aspect-ratio:16/9; border-radius:16px; overflow:hidden;
+  border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.35); background:#000;
+}
+.bg.contain{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; background:#000}
+
+.nets{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:space-between; padding:0 3.6% 3.6%; pointer-events:none; z-index:5}
+.net-wrap{position:relative; width:min(36vw,36%); height:38%; display:grid; place-items:end center; pointer-events:auto}
+.net{width:100%; height:100%; opacity:.92}
+.label{
+  position:absolute; bottom:-8px; left:50%; transform:translateX(-50%);
+  background:rgba(9,22,50,.7); padding:8px 14px; border-radius:12px; border:1px solid rgba(255,255,255,.18);
+  font-weight:900; letter-spacing:.3px; text-transform:uppercase; box-shadow:0 10px 24px rgba(0,0,0,.35);
+}
+.label.living{color:#b7ffd6}
+.label.nonliving{color:#ffd6d6}
+.dropzone{ position:absolute; inset:12% 10% 14% 10%; border-radius:18px; pointer-events:auto }
+
+.items-layer{ position:absolute; inset:0; z-index:6 }
+.item{ position:absolute; user-select:none; cursor:grab; }
+.item .icon{ font-size:66px; line-height:1; display:inline-block; pointer-events:auto; }
+
+/* Twinkling red glow for unsorted icons */
+@keyframes sparkleRed {
+  0%   { filter: drop-shadow(0 0 0 rgba(255,70,70,0.0)) brightness(1); transform: translateZ(0) }
+  50%  { filter: drop-shadow(0 0 12px rgba(255,70,70,0.85)) brightness(1.15) }
+  100% { filter: drop-shadow(0 0 0 rgba(255,70,70,0.0)) brightness(1) }
+}
+.item:not(.correct) .icon{ animation: sparkleRed 1.4s ease-in-out infinite; }
+.item.dragging .icon{ transform: scale(1.25); filter: drop-shadow(0 8px 16px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,80,80,.9)); animation: none; }
+
+/* Green success glow + check */
+.item.correct .icon{ filter: drop-shadow(0 0 14px rgba(80,255,150,.95)); animation: none; }
+.item.correct::after{
+  content: "✓";
+  position:absolute;
+  top:-14px; right:-14px;
+  width:30px; height:30px; border-radius:50%;
+  background:#2bff99; color:#063; font-weight:900; display:grid; place-items:center;
+  box-shadow:0 0 12px rgba(43,255,153,.85);
+}
+
+.hud{
+  position:absolute; top:10px; left:50%; transform:translateX(-50%); display:flex; gap:12px; align-items:center;
+  background:rgba(5,14,40,.5); border:1px solid rgba(255,255,255,.12); padding:8px 12px; border-radius:12px; backdrop-filter: blur(4px);
+}
+.hud .score{font-weight:900}
+.hud .goal{opacity:.85}
+#message{min-width:260px; text-align:center; font-weight:800}
+
+dialog{ border:none; border-radius:16px; padding:18px 20px; background:linear-gradient(180deg,#07112c,#0b1a44); color:#fff; box-shadow:0 24px 60px rgba(0,0,0,.5)}
+dialog::backdrop{ background:rgba(0,0,0,.5) }
+.dlg-actions{ display:flex; gap:10px; justify-content:center; margin-top:10px }
+
+:focus-visible{ outline:3px solid #9cf; outline-offset:2px }
+
+/* v3.8 tweaks */
+.item .icon{ font-size:78px; }
+@keyframes sparkleRed {
+  0%   { filter: drop-shadow(0 0 0 rgba(255,70,70,0.0)) brightness(1) }
+  35%  { filter: drop-shadow(0 0 18px rgba(255,70,70,0.95)) brightness(1.22) }
+  70%  { filter: drop-shadow(0 0 10px rgba(255,70,70,0.6)) brightness(1.1) }
+  100% { filter: drop-shadow(0 0 0 rgba(255,70,70,0.0)) brightness(1) }
+}
+.item:not(.correct) .icon{ animation: sparkleRed 1.2s ease-in-out infinite; }
+.item.correct .icon{ filter: drop-shadow(0 0 20px rgba(80,255,150,1)); }
+.item.correct::after{
+  width:34px; height:34px; top:-16px; right:-16px; font-size:18px;
+  box-shadow:0 0 16px rgba(43,255,153,1);
+}
+
+
+/* v4.1 confetti canvas */
+.confetti{position:absolute; inset:0; pointer-events:none; z-index:20}
+
+/* Keep bigger icons + sparkle from earlier */
+.item .icon{ font-size:78px; }
+@keyframes sparkleRed {
+  0%   { filter: drop-shadow(0 0 0 rgba(255,70,70,0.0)) brightness(1) }
+  35%  { filter: drop-shadow(0 0 18px rgba(255,70,70,0.95)) brightness(1.22) }
+  70%  { filter: drop-shadow(0 0 10px rgba(255,70,70,0.6)) brightness(1.1) }
+  100% { filter: drop-shadow(0 0 0 rgba(255,70,70,0.0)) brightness(1) }
+}
+.item:not(.correct) .icon{ animation: sparkleRed 1.2s ease-in-out infinite; }
+.item.dragging .icon{ transform: scale(1.25); filter: drop-shadow(0 8px 16px rgba(0,0,0,.45)) drop-shadow(0 0 12px rgba(255,80,80,.9)); animation: none; }
+.item.correct .icon{ filter: drop-shadow(0 0 20px rgba(80,255,150,1)); }
+.item.correct::after{
+  content: "✓";
+  position:absolute;
+  top:-16px; right:-16px;
+  width:34px; height:34px; border-radius:50%;
+  background:#2bff99; color:#063; font-weight:900; display:grid; place-items:center;
+  box-shadow:0 0 16px rgba(43,255,153,1);
+}
+/* Keep layering: icons above nets, confetti above all */
+.nets{ z-index: 5; }
+.items-layer{ z-index: 6; }
+
+
+/* v4.2 confetti covers entire poster-wrap */
+.poster-wrap{ position:relative; overflow:hidden; }
+.confetti{ position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:999; }
+
+
+
+.intro::backdrop {
+  background: rgba(0,0,0,.55);
+}
+.intro {
+  border: none;
+  border-radius: 14px;
+  padding: 18px 20px;
+  max-width: 420px;
+  width: min(92vw, 420px);
+  background: #fff;
+  color: #000; /* malinaw na font color */
+}
+.intro-content h2 {
+  text-align: center;
+  margin-bottom: 12px;
+}
+.intro-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 14px;
+}
+.intro-list li {
+  margin: 6px 0;
+}
+#proceedBtn {
+  display: block;
+  margin: 0 auto;
+  font-weight: 800;
+}

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chemistry Canyon — State Sorter</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">⚗️</span>
+      <div class="title">
+        <strong>Chemistry Canyon</strong>
+        <small>State Sorter</small>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+      <button class="btn" id="fsBtn" type="button">🖵 Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="screen">
+    <div class="poster-wrap">
+      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+      <div class="stage" id="stage" aria-label="Chemistry Canyon game area">
+        <img class="bg contain" src="chemistry_canyon_bg.png" alt="Chemistry Canyon background" />
+
+        <!-- NETS -->
+        <section class="nets">
+          <div class="net-wrap left">
+            <svg class="net" viewBox="0 0 420 360" aria-hidden="true">
+              <defs>
+                <pattern id="meshSolid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M0 12 L12 0 M12 24 L24 12 M0 24 L24 0" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+                </pattern>
+                <linearGradient id="rimSolid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#6b6b6b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="url(#meshSolid)" opacity="0.75" />
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="none" stroke="url(#rimSolid)" stroke-width="14"/>
+              <path d="M40,100 C60,180 100,300 210,330 C320,300 360,180 380,100"
+                    fill="url(#meshSolid)" opacity="0.75" stroke="url(#rimSolid)" stroke-width="10"/>
+              <rect x="-40" y="65" width="220" height="16" rx="8" ry="8" fill="#6b4f2a" stroke="#3d2a12" stroke-width="6" />
+            </svg>
+            <div class="label solid">Solid</div>
+            <div class="pbar" id="p-solid"><span></span></div>
+            <div class="dropzone" id="drop-solid"></div>
+          </div>
+
+          <div class="net-wrap center">
+            <svg class="net" viewBox="0 0 420 360" aria-hidden="true">
+              <defs>
+                <pattern id="meshLiquid" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M0 12 L12 0 M12 24 L24 12 M0 24 L24 0" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+                </pattern>
+                <linearGradient id="rimLiquid" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#6b6b6b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="url(#meshLiquid)" opacity="0.75" />
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="none" stroke="url(#rimLiquid)" stroke-width="14"/>
+              <path d="M40,100 C60,180 100,300 210,330 C320,300 360,180 380,100"
+                    fill="url(#meshLiquid)" opacity="0.75" stroke="url(#rimLiquid)" stroke-width="10"/>
+              <rect x="100" y="60" width="220" height="16" rx="8" ry="8" fill="#6b4f2a" stroke="#3d2a12" stroke-width="6" />
+            </svg>
+            <div class="label liquid">Liquid</div>
+            <div class="pbar" id="p-liquid"><span></span></div>
+            <div class="dropzone" id="drop-liquid"></div>
+          </div>
+
+          <div class="net-wrap right">
+            <svg class="net" viewBox="0 0 420 360" aria-hidden="true">
+              <defs>
+                <pattern id="meshGas" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <path d="M0 12 L12 0 M12 24 L24 12 M0 24 L24 0" stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none"/>
+                </pattern>
+                <linearGradient id="rimGas" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#2a2a2a"/><stop offset="1" stop-color="#6b6b6b"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="url(#meshGas)" opacity="0.75" />
+              <ellipse cx="210" cy="80" rx="190" ry="70" fill="none" stroke="url(#rimGas)" stroke-width="14"/>
+              <path d="M40,100 C60,180 100,300 210,330 C320,300 360,180 380,100"
+                    fill="url(#meshGas)" opacity="0.75" stroke="url(#rimGas)" stroke-width="10"/>
+              <rect x="240" y="65" width="220" height="16" rx="8" ry="8" fill="#6b4f2a" stroke="#3d2a12" stroke-width="6" />
+            </svg>
+            <div class="label gas">Gas</div>
+            <div class="pbar" id="p-gas"><span></span></div>
+            <div class="dropzone" id="drop-gas"></div>
+          </div>
+        </section>
+
+        <!-- ICONS -->
+        <section class="items-layer" id="itemsLayer"></section>
+
+        <!-- HUD -->
+        <div class="hud">
+          <div class="score">Score: <span id="score">0</span>/15</div>
+          <div class="goal">Goal: Sort 5 items into each net.</div>
+          <div class="message" id="message">Drag each item into the correct net.</div>
+        </div>
+
+        <dialog id="successDlg">
+          <h2>Great job! 🎉</h2>
+          <p>You sorted them all correctly!</p>
+          <div class="dlg-actions">
+            <button class="btn" id="playAgainBtn" type="button">Play Again</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </main>
+
+  <!-- Intro Dialog -->
+  <dialog id="introDlg" class="intro">
+    <div class="intro-content">
+      <h2>Welcome to Chemistry Canyon! ⚗️🧪</h2>
+      <ul class="intro-list">
+        <li>🎯 Drag each picture into the correct net.</li>
+        <li>🧱 <b>Solid</b> → Solid Net</li>
+        <li>💧 <b>Liquid</b> → Liquid Net</li>
+        <li>🌬️ <b>Gas</b> → Gas Net</li>
+        <li>✅ Fill all nets (5 each) to win!</li>
+      </ul>
+      <button class="btn" id="proceedBtn" type="button">Proceed</button>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+  <script>
+    // Music toggle (same pattern as Biology Bay)
+    (function(){
+      const wrapActions = document.querySelector('.actions');
+      const btn = document.createElement('button');
+      btn.className = 'btn';
+      btn.id = 'musicBtn';
+      btn.textContent = '🔇 Music';
+      wrapActions.appendChild(btn);
+
+      const bgm = new Audio('bgmusic.mp3'); bgm.loop = true;
+      let on = false;
+      btn.addEventListener('click', ()=>{
+        if(on){ bgm.pause(); btn.textContent='🔇 Music'; on=false; }
+        else{ bgm.play().catch(()=>{}); btn.textContent='🔊 Music'; on=true; }
+      });
+
+      document.addEventListener('DOMContentLoaded', ()=>{
+        const proceedBtn = document.getElementById('proceedBtn');
+        proceedBtn?.addEventListener('click', ()=>{
+          bgm.play().then(()=>{ on=true; btn.textContent='🔊 Music'; }).catch(()=>{});
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

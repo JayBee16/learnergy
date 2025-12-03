@@ -1,0 +1,202 @@
+
+:root{
+  --text:#eaf3ff; --muted:#c9d6ff; --border:#2a3c78;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif; color:var(--text)}
+body.theme-intro{background:linear-gradient(180deg,#1c2b67,#0c1337)}
+.app{min-height:100%; display:flex; flex-direction:column}
+
+/* HEADER */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 16px; position:sticky; top:0; z-index:40;
+  background:linear-gradient(180deg, rgba(11,16,32,.92), rgba(11,16,32,.75));
+  border-bottom:1px solid #21306a; backdrop-filter: blur(6px);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; font-size:22px;
+  background:conic-gradient(from 240deg, #40d3d6, #5b7cff, #a077ff, #40d3d6);}
+.title{display:flex; flex-direction:column; line-height:1}
+.title small{color:var(--muted)}
+.controls .btn{
+  background:#1a2b5d; color:var(--text); border:1px solid #2b3f7d; padding:10px 12px; border-radius:12px;
+  cursor:pointer; font-weight:650; display:flex; align-items:center; gap:6px;
+}
+
+/* MAIN */
+.screen{display:block; padding:16px; max-width:1400px; margin:0 auto}
+.hero-img{position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero-img img{width:100%; height:auto; display:block}
+
+/* ICONS (placed BESIDE islands) */
+.hotspot-icon{
+  position:absolute; display:grid; place-items:center; border:none; background:none; cursor:pointer;
+  transform:translate(-50%,-50%); z-index:15; transition:transform .12s ease;
+  text-decoration:none; color:inherit;
+}
+.hotspot-icon .ico{ font-size:clamp(28px, 4vw, 56px); line-height:1; }
+.hotspot-icon.active, .hotspot-icon:hover, .hotspot-icon:focus{ transform:translate(-50%,-50%) scale(1.2); }
+.hotspot-icon::after{
+  content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:clamp(84px, 6vw, 106px); height:clamp(84px, 6vw, 106px);
+  border-radius:50%; pointer-events:none; z-index:-1;
+  background:radial-gradient(circle, rgba(135,206,255,1) 0%, rgba(70,130,255,.8) 40%, rgba(25,25,112,.5) 75%, transparent 100%);
+  filter: blur(14px) brightness(1.2); opacity:.8;
+}
+.hotspot-icon::before{
+  content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(0);
+  width:clamp(90px, 6.5vw, 120px); height:clamp(120px, 9vw, 160px);
+  background:conic-gradient(from 0deg at 50% 80%,
+    rgba(0,100,0,0) 0deg, rgba(100,180,255,.55) 20deg, rgba(0,100,0,0) 40deg,
+    rgba(30,144,255,.65) 90deg, rgba(0,100,0,0) 140deg, rgba(65,105,225,.55) 200deg,
+    rgba(0,100,0,0) 260deg, rgba(0,150,0,.55) 320deg, rgba(0,100,0,0) 360deg);
+  border-radius:50%; filter: blur(18px) brightness(1.25); opacity:0; pointer-events:none;
+}
+.hotspot-icon:hover::before, .hotspot-icon:focus::before, .hotspot-icon.active::before{
+  transform:translate(-50%,-80%) scale(1); opacity:1; animation:flameRise 1.2s infinite ease-in-out;
+}
+@keyframes flameRise{
+  0%{ transform:translate(-50%,-70%) scale(1); opacity:.85; }
+  50%{ transform:translate(-50%,-110%) scale(1.1); opacity:1; }
+  100%{ transform:translate(-50%,-70%) scale(1); opacity:.85; }
+}
+
+/* ICON POSITIONS (tweak these to match the map) */
+.hs-lit    { left:20%; top:28%; }   /* Literature Lagoon icon near left island */
+.hs-speech { left:50%; top:28%; }   /* Speech Summit near middle island */
+.hs-gram   { left:78%; top:58%; }   /* Grammar Grove near right island */
+
+/* BIG INVISIBLE HITBOXES roughly over title areas so whole island feels clickable */
+.zone-hit{
+  position:absolute; background:transparent; border:none; padding:0; margin:0; cursor:pointer; z-index:16;
+}
+.zh-lit    { left:25%; top:36%; width:26%; height:18%; transform:translate(-50%,-50%); }
+.zh-speech { left:50%; top:38%; width:30%; height:20%; transform:translate(-50%,-50%); }
+.zh-gram   { left:74%; top:62%; width:28%; height:20%; transform:translate(-50%,-50%); }
+
+/* FOOTER */
+.footer{margin-top:auto; text-align:center; color:var(--muted); padding:16px}
+
+
+/* ===== Enhancements v2 ===== */
+
+/* Tooltip bubbles for icons */
+.hotspot-icon[data-tip]::after{
+  content: attr(data-tip);
+  position: absolute;
+  top: -42px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(11, 16, 32, .9);
+  color: #eaf3ff;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  border: 1px solid rgba(255,255,255,.08);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .15s ease, transform .15s ease;
+}
+.hotspot-icon:hover::after, .hotspot-icon:focus::after{
+  opacity: 1;
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Reposition icons BESIDE islands (tuned from user screenshot) */
+@media (min-aspect-ratio: 16/10) {
+  .hs-lit    { left: 18%; top: 70%; }
+  .hs-speech { left: 56%; top: 42%; }
+  .hs-gram   { left: 83%; top: 64%; }
+  .zh-lit    { left: 24%; top: 78%; width: 28%; height: 18%; }
+  .zh-speech { left: 54%; top: 48%; width: 36%; height: 22%; }
+  .zh-gram   { left: 80%; top: 68%; width: 28%; height: 20%; }
+}
+
+/* Slightly different layout for narrower viewports */
+@media (max-aspect-ratio: 16/10) {
+  .hs-lit    { left: 20%; top: 72%; }
+  .hs-speech { left: 54%; top: 44%; }
+  .hs-gram   { left: 82%; top: 66%; }
+  .zh-lit    { left: 25%; top: 79%; width: 30%; height: 18%; }
+  .zh-speech { left: 52%; top: 49%; width: 36%; height: 22%; }
+  .zh-gram   { left: 79%; top: 69%; width: 28%; height: 20%; }
+}
+
+/* Caption hint below the map like the reference */
+.map-hint{
+  text-align:center; color: var(--muted); font-weight:600; letter-spacing:.3px;
+  margin-top:10px;
+}
+
+
+/* Force header controls to be side-by-side */
+.topbar .controls{
+  display:flex;
+  flex-direction:row;
+  align-items:center;
+  gap:10px;
+}
+
+
+/* ===== Icon centering on island graphics (v3 overrides) ===== */
+@media (min-aspect-ratio: 16/10) {
+  .hs-lit    { left: 22%; top: 62%; }
+  .hs-speech { left: 56%; top: 38%; }
+  .hs-gram   { left: 82.5%; top: 55%; }
+
+  .zh-lit    { left: 24%; top: 78%; width: 28%; height: 18%; }
+  .zh-speech { left: 54%; top: 48%; width: 36%; height: 22%; }
+  .zh-gram   { left: 80%; top: 68%; width: 28%; height: 20%; }
+}
+
+@media (max-aspect-ratio: 16/10) {
+  .hs-lit    { left: 23%; top: 64%; }
+  .hs-speech { left: 55%; top: 40%; }
+  .hs-gram   { left: 82%; top: 57%; }
+
+  .zh-lit    { left: 25%; top: 79%; width: 30%; height: 18%; }
+  .zh-speech { left: 52%; top: 49%; width: 36%; height: 22%; }
+  .zh-gram   { left: 79%; top: 69%; width: 28%; height: 20%; }
+}
+
+
+/* ===== v4: Icon directly on top of map objects (flask, megaphone, book) ===== */
+/* Smaller aura when sitting on the object */
+.hotspot-icon.tight::after{ width:clamp(60px, 4.8vw, 80px); height:clamp(60px, 4.8vw, 80px); filter: blur(10px) brightness(1.15); }
+.hotspot-icon.tight::before{ width:clamp(70px, 5.5vw, 100px); height:clamp(90px, 7vw, 130px); filter: blur(14px) brightness(1.15); }
+
+/* Positions tuned from your screenshot; adjust if needed (+/- 1–3%) */
+@media (min-aspect-ratio: 16/10) {
+  /* Flask center */
+  .hs-lit    { left: 23.8%; top: 63.0%; }
+  /* Megaphone center */
+  .hs-speech { left: 58.2%; top: 36.8%; }
+  /* Book center */
+  .hs-gram   { left: 84.0%; top: 50.2%; }
+}
+@media (max-aspect-ratio: 16/10) {
+  .hs-lit    { left: 24.5%; top: 64.5%; }
+  .hs-speech { left: 57.5%; top: 38.5%; }
+  .hs-gram   { left: 83.5%; top: 52.0%; }
+}
+
+
+/* ===== v5: Re-center Literature Lagoon icon exactly on the beaker ===== */
+@media (min-aspect-ratio: 16/10) {
+  .hs-lit { left: 26.2%; top: 61.6%; }
+}
+@media (max-aspect-ratio: 16/10) {
+  .hs-lit { left: 26.8%; top: 62.8%; }
+}
+
+
+/* ===== v6: Flask icon centered on beaker (fine-tuned) ===== */
+@media (min-aspect-ratio: 16/10) {
+  .hs-lit { left: 22.2%; top: 51.0%; }
+}
+@media (max-aspect-ratio: 16/10) {
+  .hs-lit { left: 23.2%; top: 52.6%; }
+}

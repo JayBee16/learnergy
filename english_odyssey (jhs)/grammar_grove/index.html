@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Grammar Grove</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">🌳</div>
+      <div class="title">
+        <strong>Grammar Grove</strong>
+        <small>Part Picker!</small>
+      </div>
+    </div>
+    <div class="actions">
+      <select id="difficulty" class="btn">
+        <option value="7">Grade 7</option>
+        <option value="8">Grade 8</option>
+        <option value="9">Grade 9</option>
+        <option value="10">Grade 10</option>
+      </select>
+      <button class="btn" id="musicBtn" type="button">🔇 Music</button>
+      <button class="btn" id="resetBtn" type="button">↺ Reset</button>
+      <button class="btn" id="fsBtn" type="button">🖵 Fullscreen</button>
+    </div>
+  </header>
+
+  <main class="screen">
+    <div class="poster">
+      <canvas id="confetti" class="confetti" aria-hidden="true"></canvas>
+      <div class="stage">
+        <img src="./grammar_grove_bg.png" alt="" class="bg" />
+        <section class="bins" id="bins"></section>
+        <section class="items" id="items"></section>
+        <div class="hud">
+          <div class="score">Score: <span id="score">0</span> / <span id="goal">0</span></div>
+          <div class="tip" id="tip">Drag each word to its correct part of speech.</div>
+        </div>
+
+        <dialog id="intro">
+          <h2>Welcome to Grammar Grove 🌳</h2>
+          <p>Select your grade level and match each word to its correct part of speech. Reach the goal to pass!</p>
+          <div class="dlg-actions">
+            <button class="btn" id="startBtn">Start</button>
+          </div>
+        </dialog>
+
+        <dialog id="win">
+          <h2>🎉 Congratulations!</h2>
+          <p>You passed this round!</p>
+          <div class="dlg-actions">
+            <button class="btn" id="againBtn">Play again</button>
+          </div>
+        </dialog>
+      </div>
+    </div>
+  </main>
+
+  <audio id="bgmusic" src="bgmusic.mp3" loop></audio>
+  <audio id="applause" src="applause.mp3"></audio>
+
+  <script type="application/json" id="wordData">{
+  "7": {
+    "goal": 6,
+    "categories": [
+      "noun",
+      "verb",
+      "adjective",
+      "adverb",
+      "pronoun",
+      "preposition"
+    ],
+    "words": [
+      [
+        "run",
+        "verb"
+      ],
+      [
+        "apple",
+        "noun"
+      ],
+      [
+        "he",
+        "pronoun"
+      ],
+      [
+        "under",
+        "preposition"
+      ],
+      [
+        "quickly",
+        "adverb"
+      ],
+      [
+        "beautiful",
+        "adjective"
+      ],
+      [
+        "cat",
+        "noun"
+      ],
+      [
+        "big",
+        "adjective"
+      ],
+      [
+        "jump",
+        "verb"
+      ],
+      [
+        "on",
+        "preposition"
+      ],
+      [
+        "red",
+        "adjective"
+      ],
+      [
+        "fast",
+        "adverb"
+      ],
+      [
+        "book",
+        "noun"
+      ],
+      [
+        "walk",
+        "verb"
+      ],
+      [
+        "she",
+        "pronoun"
+      ],
+      [
+        "near",
+        "preposition"
+      ],
+      [
+        "slowly",
+        "adverb"
+      ],
+      [
+        "small",
+        "adjective"
+      ],
+      [
+        "dog",
+        "noun"
+      ],
+      [
+        "swim",
+        "verb"
+      ],
+      [
+        "they",
+        "pronoun"
+      ],
+      [
+        "over",
+        "preposition"
+      ],
+      [
+        "quietly",
+        "adverb"
+      ],
+      [
+        "tall",
+        "adjective"
+      ],
+      [
+        "bird",
+        "noun"
+      ],
+      [
+        "play",
+        "verb"
+      ],
+      [
+        "it",
+        "pronoun"
+      ],
+      [
+        "between",
+        "preposition"
+      ],
+      [
+        "happily",
+        "adverb"
+      ],
+      [
+        "short",
+        "adjective"
+      ]
+    ]
+  },
+  "8": {
+    "goal": 8,
+    "categories": [
+      "noun",
+      "verb",
+      "adjective",
+      "adverb",
+      "pronoun",
+      "preposition"
+    ],
+    "words": [
+      [
+        "banana",
+        "noun"
+      ],
+      [
+        "compose",
+        "verb"
+      ],
+      [
+        "curious",
+        "adjective"
+      ],
+      [
+        "softly",
+        "adverb"
+      ],
+      [
+        "themselves",
+        "pronoun"
+      ],
+      [
+        "beside",
+        "preposition"
+      ],
+      [
+        "teacher",
+        "noun"
+      ],
+      [
+        "gather",
+        "verb"
+      ],
+      [
+        "brave",
+        "adjective"
+      ],
+      [
+        "silently",
+        "adverb"
+      ],
+      [
+        "hers",
+        "pronoun"
+      ],
+      [
+        "beneath",
+        "preposition"
+      ],
+      [
+        "garden",
+        "noun"
+      ],
+      [
+        "argue",
+        "verb"
+      ],
+      [
+        "ancient",
+        "adjective"
+      ],
+      [
+        "gently",
+        "adverb"
+      ],
+      [
+        "him",
+        "pronoun"
+      ],
+      [
+        "beyond",
+        "preposition"
+      ],
+      [
+        "village",
+        "noun"
+      ],
+      [
+        "observe",
+        "verb"
+      ],
+      [
+        "careful",
+        "adjective"
+      ],
+      [
+        "swiftly",
+        "adverb"
+      ],
+      [
+        "who",
+        "pronoun"
+      ],
+      [
+        "within",
+        "preposition"
+      ],
+      [
+        "market",
+        "noun"
+      ],
+      [
+        "decide",
+        "verb"
+      ],
+      [
+        "fragile",
+        "adjective"
+      ],
+      [
+        "rarely",
+        "adverb"
+      ],
+      [
+        "whom",
+        "pronoun"
+      ],
+      [
+        "throughout",
+        "preposition"
+      ]
+    ]
+  },
+  "9": {
+    "goal": 10,
+    "categories": [
+      "noun",
+      "verb",
+      "adjective",
+      "adverb",
+      "pronoun",
+      "preposition",
+      "conjunction",
+      "interjection"
+    ],
+    "words": [
+      [
+        "strength",
+        "noun"
+      ],
+      [
+        "construct",
+        "verb"
+      ],
+      [
+        "delicious",
+        "adjective"
+      ],
+      [
+        "boldly",
+        "adverb"
+      ],
+      [
+        "someone",
+        "pronoun"
+      ],
+      [
+        "toward",
+        "preposition"
+      ],
+      [
+        "and",
+        "conjunction"
+      ],
+      [
+        "wow",
+        "interjection"
+      ],
+      [
+        "freedom",
+        "noun"
+      ],
+      [
+        "rescue",
+        "verb"
+      ],
+      [
+        "curious",
+        "adjective"
+      ],
+      [
+        "rarely",
+        "adverb"
+      ],
+      [
+        "anyone",
+        "pronoun"
+      ],
+      [
+        "across",
+        "preposition"
+      ],
+      [
+        "but",
+        "conjunction"
+      ],
+      [
+        "ouch",
+        "interjection"
+      ],
+      [
+        "journey",
+        "noun"
+      ],
+      [
+        "investigate",
+        "verb"
+      ],
+      [
+        "splendid",
+        "adjective"
+      ],
+      [
+        "nearly",
+        "adverb"
+      ],
+      [
+        "nobody",
+        "pronoun"
+      ],
+      [
+        "beyond",
+        "preposition"
+      ],
+      [
+        "although",
+        "conjunction"
+      ],
+      [
+        "hey",
+        "interjection"
+      ],
+      [
+        "energy",
+        "noun"
+      ],
+      [
+        "whisper",
+        "verb"
+      ],
+      [
+        "elegant",
+        "adjective"
+      ],
+      [
+        "suddenly",
+        "adverb"
+      ],
+      [
+        "theirs",
+        "pronoun"
+      ],
+      [
+        "beneath",
+        "preposition"
+      ],
+      [
+        "because",
+        "conjunction"
+      ],
+      [
+        "hurray",
+        "interjection"
+      ]
+    ]
+  },
+  "10": {
+    "goal": 12,
+    "categories": [
+      "noun",
+      "verb",
+      "adjective",
+      "adverb",
+      "pronoun",
+      "preposition",
+      "conjunction",
+      "interjection"
+    ],
+    "words": [
+      [
+        "courage",
+        "noun"
+      ],
+      [
+        "endure",
+        "verb"
+      ],
+      [
+        "astonishing",
+        "adjective"
+      ],
+      [
+        "deliberately",
+        "adverb"
+      ],
+      [
+        "whom",
+        "pronoun"
+      ],
+      [
+        "between",
+        "preposition"
+      ],
+      [
+        "therefore",
+        "conjunction"
+      ],
+      [
+        "alas",
+        "interjection"
+      ],
+      [
+        "wisdom",
+        "noun"
+      ],
+      [
+        "contemplate",
+        "verb"
+      ],
+      [
+        "splendid",
+        "adjective"
+      ],
+      [
+        "briskly",
+        "adverb"
+      ],
+      [
+        "ours",
+        "pronoun"
+      ],
+      [
+        "amid",
+        "preposition"
+      ],
+      [
+        "whereas",
+        "conjunction"
+      ],
+      [
+        "bravo",
+        "interjection"
+      ],
+      [
+        "harmony",
+        "noun"
+      ],
+      [
+        "articulate",
+        "verb"
+      ],
+      [
+        "resilient",
+        "adjective"
+      ],
+      [
+        "vividly",
+        "adverb"
+      ],
+      [
+        "whichever",
+        "pronoun"
+      ],
+      [
+        "throughout",
+        "preposition"
+      ],
+      [
+        "nevertheless",
+        "conjunction"
+      ],
+      [
+        "oops",
+        "interjection"
+      ],
+      [
+        "heritage",
+        "noun"
+      ],
+      [
+        "synthesize",
+        "verb"
+      ],
+      [
+        "meticulous",
+        "adjective"
+      ],
+      [
+        "undoubtedly",
+        "adverb"
+      ],
+      [
+        "themselves",
+        "pronoun"
+      ],
+      [
+        "upon",
+        "preposition"
+      ],
+      [
+        "moreover",
+        "conjunction"
+      ],
+      [
+        "aha",
+        "interjection"
+      ]
+    ]
+  }
+}</script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Blanko Busters</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    html, body { height:100%; background:transparent !important; }
+    .app { position:relative; z-index:1; }
+    /* Modal laging nasa ibabaw */
+    .modal{ position:fixed!important; inset:0!important; z-index:11000!important;
+            display:none; align-items:center; justify-content:center;
+            background:rgba(0,0,0,.7); backdrop-filter:blur(2px); }
+    .modal.open{ display:flex!important; }
+    .modal .inner{ position:relative; z-index:11001; max-width:920px;
+      width:min(92vw,920px); background:#0b1020; border-radius:14px;
+      box-shadow:0 20px 60px rgba(0,0,0,.6); }
+    @keyframes bbGlow{
+      from{ text-shadow:0 0 6px rgba(255,255,255,.6), 0 0 12px rgba(78,205,196,.4); }
+      to  { text-shadow:0 0 14px rgba(255,255,255,1), 0 0 28px rgba(78,205,196,.95); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- GAME BG (fixed, behind everything) -->
+  <img id="bg2" src="game_bg2.png" alt="" aria-hidden="true"
+       style="position:fixed; inset:0; width:100%; height:100%;
+              object-fit:cover; z-index:0; pointer-events:none;" />
+
+  <!-- 🔊 AUDIO PLACEHOLDERS (palitan mo lang ang files) -->
+  <audio id="bgm" src="audio/bgm.wav" preload="auto" loop></audio>
+  <audio id="sfx-correct" src="audio/correct.mp3" preload="auto"></audio>
+  <audio id="sfx-wrong"   src="audio/wrong.wav"   preload="auto"></audio>
+
+  <!-- SPLASH -->
+  <div id="splash" style="position:fixed; inset:0; z-index:9999; cursor:pointer;">
+    <img id="splashImg" src="game_bg.png" alt="Blanko Busters — Start"
+         style="width:100%; height:100%; object-fit:cover; display:block;" />
+    <div style="
+      position:absolute; left:50%; bottom:24px; transform:translateX(-50%);
+      color:#fff; background:rgba(0,0,0,.35); padding:10px 14px; border-radius:10px;
+      font:700 14px/1.3 system-ui,Segoe UI,Roboto,Arial;
+      letter-spacing:.6px; text-transform:uppercase; pointer-events:none;
+      animation:bbGlow 1.2s ease-in-out infinite alternate;">
+      Press any to continue
+    </div>
+  </div>
+
+  <!-- Audio helper + hooks (di na kailangan galawin ang game.js) -->
+  <script>
+    // Simple controller for <audio> tags
+    window.BBSound = (function(){
+      const bg = document.getElementById('bgm');
+      const ok = document.getElementById('sfx-correct');
+      const bad = document.getElementById('sfx-wrong');
+      let muted = false;
+
+      function play(el, vol=1){
+        if (!el || muted) return;
+        try { el.pause(); el.currentTime = 0; el.volume = vol; el.play().catch(()=>{}); } catch(e){}
+      }
+      return {
+        bgOn(){ if (bg && !muted){ bg.volume=0.95; bg.play().catch(()=>{}); } },
+        bgOff(){ try{ bg && bg.pause(); }catch(e){} },
+        correct(){ play(ok, 0.9); },
+        wrong(){ play(bad, 0.9); },
+        toggle(){
+          muted = !muted;
+          if (muted) { this.bgOff(); bg && (bg.muted=true); ok && (ok.muted=true); bad && (bad.muted=true); }
+          else { bg && (bg.muted=false); ok && (ok.muted=false); bad && (bad.muted=false); this.bgOn(); }
+          return !muted;
+        }
+      };
+    })();
+
+    // Remove splash on first input + start bgm
+    (function(){
+      const splash = document.getElementById('splash');
+      const proceed = () => {
+        document.removeEventListener('keydown', proceed, true);
+        document.removeEventListener('click', proceed, true);
+        document.removeEventListener('touchstart', proceed, true);
+        splash && splash.remove();
+        window.BBSound && window.BBSound.bgOn(); // ▶️ start BGM after user action
+      };
+      document.addEventListener('keydown', proceed, {capture:true, once:true});
+      document.addEventListener('click', proceed, {capture:true, once:true});
+      document.addEventListener('touchstart', proceed, {capture:true, once:true});
+    })();
+
+    // M to mute/unmute
+    window.addEventListener('keydown', e=>{
+      if ((e.key||'').toLowerCase()==='m'){ window.BBSound && window.BBSound.toggle(); }
+    });
+
+    // Hook into game.js UI without editing it:
+    // 1) SFX on click (reads .correct / .wrong classes applied by game.js)
+    (function(){
+      const choices = document.getElementById('choices');
+      choices && choices.addEventListener('click', e=>{
+        const btn = e.target.closest('.choice');
+        if (!btn) return;
+        requestAnimationFrame(()=>{
+          if (btn.classList.contains('wrong'))  window.BBSound && window.BBSound.wrong();
+          else if (btn.classList.contains('correct')) window.BBSound && window.BBSound.correct();
+        });
+      }, true);
+    })();
+    // 2) Timeout text detector → play wrong()
+    (function(){
+      const sentence = document.getElementById('sentence');
+      if (!sentence) return;
+      const mo = new MutationObserver(muts=>{
+        for (const m of muts){
+          const t = (m.target && m.target.textContent) || '';
+          if (t.includes('Oras up!')){ window.BBSound && window.BBSound.wrong(); return; }
+        }
+      });
+      mo.observe(sentence, {childList:true, subtree:true, characterData:true});
+    })();
+    // 3) Stop bgm when modal opens; resume on "Play Again"
+    (function(){
+      const modal = document.getElementById('endModal');
+      const again = document.getElementById('btnAgain');
+      if (modal){
+        const mo = new MutationObserver(()=> {
+          if (modal.classList.contains('open')) window.BBSound && window.BBSound.bgOff();
+        });
+        mo.observe(modal, {attributes:true, attributeFilter:['class']});
+      }
+      again && again.addEventListener('click', ()=>{ window.BBSound && window.BBSound.bgOn(); }, {capture:true});
+    })();
+  </script>
+
+  <!-- APP (unchanged) -->
+  <div class="app">
+    <div class="card" role="application">
+      <header>
+        <div class="title">🧠 Blanko Busters!</div>
+        <div class="stats">
+          <div class="pill">📘 <span>Tanong:</span> <strong id="qnum">1</strong>/<strong id="qtotal">10</strong></div>
+          <div class="pill">⏱️ <span>Timer:</span> <strong id="timeLeft">10</strong>s</div>
+          <div class="pill">⭐ <span>Score:</span> <strong id="score">0</strong></div>
+          <div class="pill">🔥 <span>Streak:</span> <strong id="streak">0</strong></div>
+          <div class="pill">🏆 <span>Best Streak:</span> <strong id="bestStreak">0</strong></div>
+        </div>
+      </header>
+
+      <div class="timer" aria-label="Timer"><div id="bar"></div></div>
+
+      <section class="q-card">
+        <div class="sentence" id="sentence" role="region" aria-live="polite">Punan ang pangungusap…</div>
+        <div class="choices" id="choices"></div>
+      </section>
+
+      <div class="controls">
+        <div class="left">
+          <button class="btn" id="skip">⏭️ Skip (<span id="skipsLeft">2</span>)</button>
+          <div class="powerups">
+            <button class="power" id="p5050" data-count="1">🔪 50/50 <span class="chip" id="c5050">1</span></button>
+            <button class="power" id="pHint" data-count="2">💡 Clue <span class="chip" id="cHint">2</span></button>
+            <button class="power" id="pFreeze" data-count="1">🧊 Freeze <span class="chip" id="cFreeze">1</span></button>
+          </div>
+        </div>
+        <div class="right">
+          <button class="btn primary" id="next" disabled>Next →</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <div>Keys: <span class="kbd">1</span><span class="kbd">2</span><span class="kbd">3</span><span class="kbd">4</span> pili |
+          <span class="kbd">Space</span> Next | <span class="kbd">S</span> Skip | <span class="kbd">H</span> Hint |
+          <span class="kbd">F</span> Freeze | <span class="kbd">M</span> Mute</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Saved!</div>
+
+  <!-- END-OF-ROUND MODAL -->
+  <div class="modal" id="endModal" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+    <div class="inner">
+      <h2 id="endTitle">🎉 Round Complete</h2>
+      <div class="summary">
+        <div class="tile"><div>Score</div><strong id="sumScore">0</strong></div>
+        <div class="tile"><div>Accuracy</div><strong id="sumAcc">0%</strong></div>
+        <div class="tile"><div>Avg Time</div><strong id="sumAvg">0s</strong></div>
+        <div class="tile"><div>Best Streak</div><strong id="sumBest">0</strong></div>
+      </div>
+      <div class="review" id="review"></div>
+      <div class="actions">
+        <button class="btn" id="btnReview">🔍 Toggle Review</button>
+        <button class="btn primary" id="btnAgain">🔁 Play Again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

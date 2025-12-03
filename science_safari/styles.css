@@ -1,0 +1,138 @@
+/* ---------- Webpage-only (Landing) ---------- */
+:root{
+  --text:#eaf3ff; --muted:#c9d6ff; --border:#2a3c78;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Helvetica,Arial,sans-serif; color:var(--text)}
+body.theme-intro{background:linear-gradient(180deg,#1c2b67,#0c1337)}
+
+.app{min-height:100%; display:flex; flex-direction:column}
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 16px; position:sticky; top:0; z-index:40;
+  background:linear-gradient(180deg, rgba(11,16,32,.92), rgba(11,16,32,.75));
+  border-bottom:1px solid #21306a; backdrop-filter: blur(6px);
+}
+.brand{display:flex; align-items:center; gap:12px}
+.logo{width:40px; height:40px; display:grid; place-items:center; border-radius:12px; font-size:22px;
+  background:conic-gradient(from 240deg, #40d3d6, #5b7cff, #a077ff, #40d3d6);}
+.title{display:flex; flex-direction:column; line-height:1}
+.title small{color:var(--muted)}
+.controls .btn{
+  background:#1a2b5d; color:var(--text); border:1px solid #2b3f7d; padding:10px 12px; border-radius:12px;
+  cursor:pointer; font-weight:650; display:flex; align-items:center; gap:6px;
+}
+
+.screen{display:block; padding:16px; max-width:1200px; margin:0 auto}
+.hero-img{position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.08); box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.hero-img img{width:100%; height:auto; display:block}
+
+/* ICONS */
+.hotspot-icon{
+  position:absolute; display:grid; place-items:center; border:none; background:none; cursor:pointer;
+  transform:translate(-50%,-50%);
+  z-index:15; transition:transform .12s ease;
+}
+.hotspot-icon .ico{ font-size:clamp(28px, 4vw, 56px); line-height:1; }
+.hotspot-icon.active, .hotspot-icon:hover, .hotspot-icon:focus{
+  transform:translate(-50%,-50%) scale(1.2);
+}
+
+/* Green flame effect */
+.hotspot-icon::after{
+  content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:clamp(84px, 6vw, 106px); height:clamp(84px, 6vw, 106px);
+  border-radius:50%; pointer-events:none; z-index:-1;
+  background:radial-gradient(circle, rgba(135,206,255,1) 0%, rgba(70,130,255,.8) 40%, rgba(25,25,112,.5) 75%, transparent 100%);
+  filter: blur(14px) brightness(1.2);
+  opacity:.8;
+}
+/* Flame tongues only appear on hover */
+.hotspot-icon::before{
+  content:''; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(0);
+  width:clamp(90px, 6.5vw, 120px); height:clamp(120px, 9vw, 160px);
+  background:conic-gradient(from 0deg at 50% 80%,
+    rgba(0,100,0,0) 0deg,
+    rgba(100,180,255,.55) 20deg,
+    rgba(0,100,0,0) 40deg,
+    rgba(30,144,255,.65) 90deg,
+    rgba(0,100,0,0) 140deg,
+    rgba(65,105,225,.55) 200deg,
+    rgba(0,100,0,0) 260deg,
+    rgba(0,150,0,.55) 320deg,
+    rgba(0,100,0,0) 360deg);
+  border-radius:50%;
+  filter: blur(18px) brightness(1.25);
+  opacity:0;
+  pointer-events:none;
+}
+.hotspot-icon:hover::before,
+.hotspot-icon:focus::before,
+.hotspot-icon.active::before{
+  transform:translate(-50%,-80%) scale(1);
+  opacity:1;
+  animation:flameRise 1.2s infinite ease-in-out;
+}
+@keyframes flameRise{
+  0%{ transform:translate(-50%,-70%) scale(1); opacity:.85; }
+  50%{ transform:translate(-50%,-110%) scale(1.1); opacity:1; }
+  100%{ transform:translate(-50%,-70%) scale(1); opacity:.85; }
+}
+  0%{ transform:translate(-50%,-60%) scale(1); opacity:.9; }
+  50%{ transform:translate(-50%,-90%) scale(1.05); opacity:1; }
+  100%{ transform:translate(-50%,-60%) scale(1); opacity:.9; }
+}
+
+/* ICON POSITIONS (back to v1.15) */
+.hs-bio { left:20%; top:25%; }
+.hs-chem{ right:30%; top:25%; }
+.hs-phys{ left:20%; top:57%; }
+.hs-earth{ right:34%; top:58%; }
+
+/* BIG INVISIBLE HITBOXES */
+.zone-hit{
+  position:absolute; background:transparent; border:none; padding:0; margin:0; cursor:pointer;
+  z-index:16;
+}
+.zh-bio  { left:28%; top:28%; width:26%; height:16%; transform:translate(-50%,-50%); }
+.zh-chem { right:28%; top:28%; width:26%; height:16%; transform:translate(50%,-50%); }
+.zh-phys { left:28%; top:59%; width:28%; height:16%; transform:translate(-50%,-50%); }
+.zh-earth{ right:28%; top:60%; width:28%; height:16%; transform:translate(50%,-50%); }
+
+.footer{margin-top:auto; text-align:center; color:var(--muted); padding:16px}
+
+
+
+
+
+
+/* --- FORCE POSITION OVERRIDES (Physics Forest lowered to 60%) --- */
+#heroMap .hotspot-icon.hs-bio  { left:12% !important; top:25% !important; }
+#heroMap .hotspot-icon.hs-phys { left:12% !important; top:60% !important; }
+
+
+/* para sa lahat ng hotspot icons (link man o button) */
+a.hotspot-icon,
+button.hotspot-icon {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none; /* tanggal underline */
+  color: inherit;        /* gamitin lang yung default text color, di blue */
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hotspot-icon .ico {
+  font-size: 2rem; /* adjust mo size ng emoji kung gusto mo mas malaki */
+}
+
+/* Move Earth hotspot a bit left */
+.hotspot-icon.hs-earth {
+  left: calc(60% - 20px); /* adjust value depende gaano kalayo gusto mo */
+}
+
+
+
